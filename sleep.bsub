@@ -1,0 +1,39 @@
+#!/bin/bash -l
+## Scheduler parameters ##
+
+#BSUB -Is
+#BSUB -J "work"                         # job name
+#BSUB -Is
+#BSUB -o work.%J.stdout          # optional: Have output written to specific file
+#BSUB -e work.%J.stdout          # optional: Have errors written to specific file
+##BSUB -q batch_h100                      # optional: use highend nodes w/ Volta GPUs (default: Geforce GPUs) e.g.rb_highend rb_basic rb_interactive
+##BSUB -q batch_a100
+#BSUB -q batch_a100
+#BSUB -W 12:00                             # fill in desired wallclock time [hours,]minutes (hours are optional)
+#BSUB -n 4                                # min CPU cores, max CPU cores (max cores is optional)
+#BSUB -M 32000                             # fill in required amount of memory per CPU core(in Mbyte)
+# #BSUB -R "span[hosts=1]"                 # optional: run on single host (if using more than 1 CPU cores)
+# #BSUB -R "span[ptile=28]"                # optional: fill in to specify cores per node (max 28)
+# #BSUB -P myProject                       # optional: fill in cluster project
+##BSUB -gpu "num=1:mig=2"                         # use 1 GPU (in explusive process mode)
+#BSUB -gpu "num=1:mode=exclusive_process:mps=no" 
+##BSUB -m "rng-dl01-w24n16"
+
+## Job parameters ##
+
+hostname -i
+
+echo 'SLEEPING!'
+
+#bsub -Is -q batch_h100 -U rsv_cr_h100 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" -m "rng-dl01-w091" /bin/bash
+#bsub -Is -q batch_h100 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" /bin/bash
+#bsub -Is -q batch_h200 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" /bin/bash
+#bsub -Is -q batch_a100 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" /bin/bash
+#bsub -Is -q batch_h200 -J debug -U resv_cr_tfx_h200 -n 8 -M 8000 -W 12:00 -gpu "num=8:mode=exclusive_process:mps=no:aff=no" -m "rng-dl01-w24n07" /bin/bash
+#bsub -Is -q batch_h200 -J debug -U resv_cr_tfx_h200 -n 8 -M 8000 -W 12:00 -gpu "num=8:mode=exclusive_process:mps=no:aff=no" /bin/bash
+
+# get cpu and gpu assigned
+#taskset -c -p $$
+#nvidia-smi
+
+#for pid in $(ps -u $USER -o pid); do taskset -acp 8,9,11,12 $pid; done

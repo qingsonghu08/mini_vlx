@@ -1,0 +1,55 @@
+#!/bin/bash
+#BSUB -J try_carla
+#BSUB -o try_carla.%J.stdout
+#BSUB -e try_carla.%J.stdout
+#BSUB -n 4
+#BSUB -M 30000
+#BSUB -W 3:00
+#BSUB -gpu "num=1"
+##BSUB -q batch_a100
+#BSUB -q batch_h100
+#BSUB -U rsv_cr_h100
+#BSUB -m rng-dl01-w091
+##BSUB -R "select[hname!='rng-dl01-w088']"
+
+#module purge
+#module load conda
+
+echo JOB ID $LSB_JOBID
+#export LD_LIBRARY_PATH=/home/hin4sgh/simlingo_vlx/jpeg/lib:$LD_LIBRARY_PATH
+
+
+REPO_ROOT=/home/hin4sgh/mini_vlx
+CARLA_ROOT=/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla
+# CARLA_ROOT=/fs/scratch/rb_bd_dlp_rng-dl01_cr_AIM_employees/cr_rai_ap/datasets/carla
+AGENT="${REPO_ROOT}/team_code/agent_simlingo_delta.py"
+AGENT_CONFIG="${REPO_ROOT}/models/ALA_dream/checkpoints/last.ckpt/ALA_dream_1_model_013.pt"
+SEED=1
+PORT=50000
+TM_PORT=50001
+ROUTE="${REPO_ROOT}/leaderboard/data/bench2drive_split/bench2drive_09.xml"
+RESULT_FILE=eval_route009.json
+
+
+conda activate simlingo
+cd $REPO_ROOT
+
+export CARLA_ROOT=$CARLA_ROOT
+export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla
+export PYTHONPATH=$PYTHONPATH:$CARLA_ROOT/PythonAPI/carla/dist/carla-0.9.15-py3.7-linux-x86_64.egg
+export PYTHONPATH=$PYTHONPATH:$REPO_ROOT/Bench2Drive/leaderboard
+export PYTHONPATH=$PYTHONPATH:$REPO_ROOT/Bench2Drive/scenario_runner
+export SCENARIO_RUNNER_ROOT=$REPO_ROOT/Bench2Drive/scenario_runner
+
+export SAVE_PATH="${REPO_ROOT}/viz"
+
+python -u $REPO_ROOT/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py --routes=$ROUTE \
+--repetitions=1 \
+--track=SENSORS \
+--checkpoint=$RESULT_FILE \
+--timeout=600 \
+--agent=$AGENT \
+--agent-config=$AGENT_CONFIG \
+--traffic-manager-seed=$SEED \
+--port=$PORT \
+--traffic-manager-port=$TM_PORT
