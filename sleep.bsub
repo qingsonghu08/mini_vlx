@@ -29,8 +29,8 @@ echo 'SLEEPING!'
 #bsub -Is -q batch_h100 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" /bin/bash
 #bsub -Is -q batch_h200 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" /bin/bash
 #bsub -Is -q batch_a100 -J debug -n 4 -M 8000 -W 12:00 -gpu "num=1:mode=exclusive_process:mps=no" /bin/bash
-#bsub -Is -q batch_h200 -J debug -U resv_cr_tfx_h200 -n 8 -M 8000 -W 12:00 -gpu "num=8:mode=exclusive_process:mps=no:aff=no" -m "rng-dl01-w24n07" /bin/bash
-#bsub -Is -q batch_h200 -J debug -U resv_cr_tfx_h200 -n 8 -M 8000 -W 12:00 -gpu "num=8:mode=exclusive_process:mps=no:aff=no" /bin/bash
+#bsub -Is -q batch_h200 -J debug -U resv_cr_tfx_h200 -n 8 -M 8000 -P BH-000425-08-09 -W 12:00 -gpu "num=8:mode=exclusive_process:mps=no:aff=no" -m "rng-dl01-w24n07" /bin/bash
+#bsub -Is -q batch_h200 -J debug -U resv_cr_tfx_h200 -n 8 -M 8000 -P BH-000425-08-09 -W 12:00 -gpu "num=8:mode=exclusive_process:mps=no:aff=no" /bin/bash
 
 # get cpu and gpu assigned
 #taskset -c -p $$

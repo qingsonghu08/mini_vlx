@@ -16,7 +16,7 @@ model:
     lora_dropout: 0.1
   vision_model:
     variant: 'OpenGVLab/InternVL2-1B'
-  default_base: /home/hin4sgh/simlingo_vlx/models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt
+  default_base: /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/simlingo/checkpoints/epoch=013.ckpt/merged.pt
 
 data_module:
   batch_size: 6 #12
