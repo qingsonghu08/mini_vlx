@@ -1,0 +1,39 @@
+#!/bin/bash -l
+## Scheduler parameters ##
+ 
+#BSUB -J "train_simlingo_delta"                         # job name
+#BSUB -o train_simlingo_delta.%J.stdout          # optional: Have output written to specific file
+#BSUB -e train_simlingo_delta.%J.stdout          # optional: Have errors written to specific file
+##BSUB -q batch_h100                      # optional: use highend nodes w/ Volta GPUs (default: Geforce GPUs) e.g.rb_highend rb_basic rb_interactive
+##BSUB -q batch_a100
+#BSUB -q batch_h100
+##BSUB -U rsv_cr_h100
+#BSUB -U resv_cr_tfx_h200
+#BSUB -W 20:00                             # fill in desired wallclock time [hours,]minutes (hours are optional)
+#BSUB -n 4                               # min CPU cores, max CPU cores (max cores is optional)
+#BSUB -M 12000                             # fill in required amount of memory per CPU core(in Mbyte)
+# #BSUB -R "span[hosts=1]"                 # optional: run on single host (if using more than 1 CPU cores)
+# #BSUB -R "span[ptile=28]"                # optional: fill in to specify cores per node (max 28)
+# #BSUB -P myProject                       # optional: fill in cluster project
+##BSUB -gpu "num=1:mig=2"                         # use 1 GPU (in explusive process mode)
+#BSUB -gpu "num=4"    
+##BSUB -m rng-dl01-w091
+## Job parameters ##
+
+hostname -i
+module load cuda/12.4
+conda activate simlingo
+
+cd /datashare/hin4sgh/mini_vlx/
+
+export PYTHONPATH="/datashare/hin4sgh/carla/PythonAPI/carla":${PYTHONPATH}
+export WORK_DIR="/datashare/hin4sgh/mini_vlx"
+export PYTHONPATH=$PYTHONPATH:${WORK_DIR}
+export WANDB_MODE=offline
+export MASTER_ADDR=localhost
+export NCCL_DEBUG=INFO
+
+export OMP_NUM_THREADS=4 # Limits pytoerch to spawn at most num cpus cores thrads
+export OPENBLAS_NUM_THREADS=1  # Shuts off numpy multithreading, to avoid threads spawning other threads.
+export CUDA_VISIBLE_DEVICES=4,5,6,7
+python simlingo_training/train.py experiment=simlingo_seed1 data_module.batch_size=8 gpus=4 name=simlingo_seed1 enable_wandb=false

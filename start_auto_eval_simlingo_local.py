@@ -1081,6 +1081,7 @@ if __name__ == "__main__":
     elif args.only_test_failed == "False":
         routes = [x for x in os.listdir(route_path) if x.endswith(".xml")]
         logger.log(f'*** Eval all {len(routes)} routes ***')
+    routes = routes[:1]
     logger.log("==========================================")
     
     fill_zeros = 3 if config["benchmark"] == "bench2drive" else 2

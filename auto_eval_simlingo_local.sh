@@ -7,19 +7,19 @@ set -e  # exit when error
 # parameters you need to change!
 REPO_PATH="/data/workspace/hin4sgh/simlingo_vlx"
 CARLA_ROOT="/data/workspace/hin4sgh/carla"
-USERNAME="cruser"
-OUT_ROOT="debug"
+USERNAME="cruser1"
+OUT_ROOT="debug1"
 
 # parameters you may want to change
-MODEL_CHECKPOINT="models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model_lindy.pt"
+MODEL_CHECKPOINT="models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
 # MODEL_CHECKPOINT="outputs/2025_08_22_22_24_59_simlingo_seed1/checkpoints/epoch=013.ckpt/pytorch_model.pt"
 SEEDS=(3)
 # SEEDS=(1 2 3)
 TRIES=3
-AGENT_FILE="team_code/sensor_agent.py"
+AGENT_FILE="team_code/agent_simlingo.py"
 MAX_PARALLEL_JOBS=1  # Reduced default for local execution
-ONLY_TEST_FAILED=False
-GPU_IDS="3"  # Comma-separated list of GPU IDs to use (e.g., "0,1,2"). Empty means auto-detect all available GPUs.
+ONLY_TEST_FAILED=True
+GPU_IDS="1"  # Comma-separated list of GPU IDs to use (e.g., "0,1,2"). Empty means auto-detect all available GPUs.
 
 # default parameters
 AGENT="simlingo"
