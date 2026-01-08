@@ -28,9 +28,9 @@ from simlingo_training.utils.custom_types import DatasetOutput
 from simlingo_training.utils.projection import get_camera_intrinsics, project_points
 
 VIZ_DATA = False
-if Path("/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/simlingo_data/BUCKET2DATA_remove_missing_dream_jianing.pkl").exists():
+if Path("/data/datasets/driving/simlingo_data/BUCKET2DATA.pkl").exists():
     print("BUCKET2DATA.pkl exists, skip data filtering")
-    with open("/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/simlingo_data/BUCKET2DATA_remove_missing_dream_jianing.pkl", "rb") as f:
+    with open("/data/datasets/driving/simlingo_data/BUCKET2DATA.pkl", "rb") as f:
         BUCKET2DATA = pkl.load(f)
 else:
     BUCKET2DATA = None
@@ -226,6 +226,8 @@ class BaseDataset(Dataset):  # pylint: disable=locally-disabled, invalid-name
         
         # route_dirs = route_dirs[:100]
         print(f'Use {len(route_dirs)} routes.')
+
+
 
         if BUCKET2DATA is None:
             for sub_root in tqdm(route_dirs, file=sys.stdout):

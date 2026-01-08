@@ -32,6 +32,7 @@ def main(cfg: TrainConfig):
     processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
     model_type_name = cfg.model.vision_model.variant.split('/')[1]
     cache_dir = None #f"pretrained/{(model_type_name)}"
+
     
     data_module = hydra.utils.instantiate(
         cfg.data_module, 
