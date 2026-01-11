@@ -7,7 +7,7 @@ outputs/
 eval/
 eval_results/
 pretrained/
-models/
+# models/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

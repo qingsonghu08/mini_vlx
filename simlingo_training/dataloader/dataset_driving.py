@@ -277,6 +277,10 @@ class Data_Driving(BaseDataset):  # pylint: disable=locally-disabled, invalid-na
         data = self.load_images(data, images, augment_sample=augment_sample)
         
 
+        # [MODIFIED] Remove COT answer for Option A - only keep prompt without COT target
+        # Set answer to empty/minimal since we don't need COT prediction anymore
+        answer = ''  # No COT answer needed
+        
         conversation_answer = [
             {
             "role": "assistant",
@@ -303,6 +307,12 @@ class Data_Driving(BaseDataset):  # pylint: disable=locally-disabled, invalid-na
         
         images = [data['rgb']]
 
+        # [NEW] Placeholder classification labels - to be replaced with real data later
+        # TODO: Load from measurement file or separate label file
+        class_label_1 = 0  # Placeholder
+        class_label_2 = 0  # Placeholder  
+        class_label_3 = 0  # Placeholder
+
         data_new = DatasetOutput(
             conversation = conversation_all,
             answer = conversation_answer,
@@ -316,6 +326,9 @@ class Data_Driving(BaseDataset):  # pylint: disable=locally-disabled, invalid-na
             placeholder_values = placeholder_values,
             measurement_path = data['measurement_path'],
             dataset = 'driving',
+            class_label_1 = class_label_1,
+            class_label_2 = class_label_2,
+            class_label_3 = class_label_3,
         )
         
         if VIZ_DATA:

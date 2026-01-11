@@ -327,12 +327,20 @@ class DataModule(LightningDataModule):
                 prompt_inference=prompt_question_languagelabel,
             )
 
+        # [NEW] Collect classification labels from data
+        class_label_1 = torch.tensor([data[i].class_label_1 if data[i].class_label_1 is not None else 0 for i in range(BS)], dtype=torch.long)
+        class_label_2 = torch.tensor([data[i].class_label_2 if data[i].class_label_2 is not None else 0 for i in range(BS)], dtype=torch.long)
+        class_label_3 = torch.tensor([data[i].class_label_3 if data[i].class_label_3 is not None else 0 for i in range(BS)], dtype=torch.long)
+
         driving_label=DrivingLabel(
                 waypoints=waypoints,
                 path=torch.tensor(np.asarray([data[i].path for i in range(len(data))])).float(), # [B, 3, RH, RW] uint8 [0, 255]
                 answer=answer_label,
                 image_ff_org=image_ff_org,
                 eval_infos=eval_infos,
+                class_label_1=class_label_1,
+                class_label_2=class_label_2,
+                class_label_3=class_label_3,
             )
             
         return DrivingExample(

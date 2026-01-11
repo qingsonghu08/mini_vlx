@@ -55,7 +55,7 @@ class DrivingModel(pl.LightningModule):
         
         self.prediction = {}
         
-        self.predict_language = True
+        self.predict_language = False # [MODIFIED] Disable COT
         
         self.cfg_data_module = cfg_data_module
         
@@ -100,6 +100,22 @@ class DrivingModel(pl.LightningModule):
         else:
             self.tokenizer = self.processor
 
+        # [PLAN B] Classification Query Tokens + Heads
+        # Similar to Driving Query: learnable query embeddings that attend to context
+        hidden_size = self.language_model.hidden_size
+        num_classes = 10  # 10 classes per head as requested
+        
+        # Learnable query embeddings for each classification task
+        self.class_query_1 = nn.Parameter(0.02 * torch.randn((1, 1, hidden_size)))
+        self.class_query_2 = nn.Parameter(0.02 * torch.randn((1, 1, hidden_size)))
+        self.class_query_3 = nn.Parameter(0.02 * torch.randn((1, 1, hidden_size)))
+        
+        # Classification heads
+        self.classifier_head_1 = nn.Linear(hidden_size, num_classes)
+        self.classifier_head_2 = nn.Linear(hidden_size, num_classes)
+        self.classifier_head_3 = nn.Linear(hidden_size, num_classes)
+        self.classification_loss_fn = nn.CrossEntropyLoss()
+
 
     def forward(self,
         example: DrivingExample,
@@ -127,64 +143,80 @@ class DrivingModel(pl.LightningModule):
             input_embeds_all = adaptor_dict["language_inputs"]
             attention_masks = adaptor_dict['language_inputs_mask']
 
+        # [MODIFIED] Removed COT generation loop, implementing direct forward pass
+        
+        # 1. Prepare Inputs
+        # Get driving query tokens
+        inputs_driving = self.adaptors.driving(driving_input)
+        
+        # [PLAN B] Process with Classification Query tokens
+        self.speed_wps, self.route = [], []
+        logits_1_list, logits_2_list, logits_3_list = [], [], []
 
-        if self.predict_language:
-            # per batch item because of padding
-            for b_idx, (input_embed, attention_mask) in enumerate(zip(input_embeds_all, attention_masks)):
-                input_embed = input_embed.unsqueeze(0)
-                attention_mask = attention_mask.unsqueeze(0)
-                if self.language_model.variant == 'OpenGVLab/InternVL2-4B':
-                    eos = self.tokenizer.added_tokens_encoder['<|end|>']
-                elif self.language_model.variant == 'OpenGVLab/InternVL2-2B':
-                    eos = self.tokenizer.added_tokens_encoder['<|im_end|>']
-                else:
-                    eos = self.tokenizer.eos_token_id
+        for b_idx, (input_embed, attention_mask) in enumerate(zip(input_embeds_all, attention_masks)):
+            input_embed = input_embed.unsqueeze(0)
+            batch_size = input_embed.size(0)
+            
+            # Get driving tokens
+            driving_tokens = inputs_driving["inputs"][b_idx].unsqueeze(0)
+            
+            # Expand Classification Query tokens to batch size
+            class_q1 = self.class_query_1.expand(batch_size, -1, -1)
+            class_q2 = self.class_query_2.expand(batch_size, -1, -1)
+            class_q3 = self.class_query_3.expand(batch_size, -1, -1)
+            
+            # [PLAN B] Concatenate: Prompt + Driving Query + Classification Queries
+            # Order: [Prompt+Vision] + [Driving Query] + [Class Q1] + [Class Q2] + [Class Q3]
+            input_embed_concat = torch.cat((
+                input_embed, 
+                driving_tokens,
+                class_q1,
+                class_q2, 
+                class_q3
+            ), dim=1)
+            
+            features, logits = self.language_model.forward(input_embed_concat)
+            
+            # Extract Classification features from their positions (last 3 tokens)
+            class_feat_1 = features[:, -3, :]  # Class Query 1
+            class_feat_2 = features[:, -2, :]  # Class Query 2
+            class_feat_3 = features[:, -1, :]  # Class Query 3
+            
+            # Classification through heads
+            l1 = self.classifier_head_1(class_feat_1)
+            l2 = self.classifier_head_2(class_feat_2)
+            l3 = self.classifier_head_3(class_feat_3)
+            
+            logits_1_list.append(l1)
+            logits_2_list.append(l2)
+            logits_3_list.append(l3)
 
-                # BUG: input_embeds, cot
-                sampled_tokens, input_embeds = self.language_model.greedy_sample(
-                    input_embed,
-                    eos_token_id=eos,
-                    max_new_tokens=100,
-                    input_embed_matrix=self.adaptors.language.embed_tokens.weight,
-                    logit_matrix=self.adaptors.language.lm_head.weight,
-                    attention_mask=attention_mask,
-                    # position_ids=position_ids,
-                )
-                
-                inputs_driving = self.adaptors.driving(driving_input)
-                input_embed_concat = torch.cat((input_embeds, inputs_driving["inputs"][b_idx].unsqueeze(0)), dim=1)
-                features, logits = self.language_model.forward(input_embed_concat)
-
-                len_driving = inputs_driving["inputs"].size(1)
-
-                driving_features = features[:, -len_driving:]
-                driving_logits = logits[:, -len_driving:]
-                predictions = self.adaptors.driving.get_predictions(driving_features, driving_logits)
-                    
-                for k, v in predictions.items():
-                    if v is not None:
-                        if hasattr(self, k) and getattr(self, k) is not None:
-                            if isinstance(v, torch.Tensor):
-                                setattr(self, k, torch.cat((getattr(self, k), v), dim=0))
-                            elif isinstance(v, list):
-                                getattr(self, k).append(v)
-                            else:
-                                raise NotImplementedError(f"Type of {k} not supported")
-                        else:
-                            setattr(self, k, v)
-                                
-                self.language.append(self.tokenizer.batch_decode(sampled_tokens, skip_special_tokens=True)[0])
-        else:
-            # single forward pass same as during training so we can use the same function
-            features = self.forward_model(driving_input, adaptor_dict)
-            outputs_by_adaptor = self.adaptors.split_outputs_by_adaptor(adaptor_dict, features)
-            predictions = self.adaptors.driving.get_predictions(outputs_by_adaptor['driving'])
+            # Driving Predictions (before class queries)
+            len_driving = driving_tokens.size(1)
+            len_class_queries = 3  # 3 classification queries
+            driving_start = -(len_driving + len_class_queries)
+            driving_end = -len_class_queries
+            driving_features = features[:, driving_start:driving_end, :]
+            driving_logits = logits[:, driving_start:driving_end, :]
+            predictions = self.adaptors.driving.get_predictions(driving_features, driving_logits)
 
             for k, v in predictions.items():
                 if v is not None:
-                    setattr(self, k, v)
+                    if hasattr(self, k) and getattr(self, k) is not None:
+                         if isinstance(v, torch.Tensor):
+                            setattr(self, k, torch.cat((getattr(self, k), v), dim=0))
+                         elif isinstance(v, list):
+                            getattr(self, k).append(v)
+                    else:
+                         setattr(self, k, v)
 
-        return self.speed_wps, self.route, self.language
+        # Aggregate logits
+        logits_1 = torch.cat(logits_1_list, dim=0)
+        logits_2 = torch.cat(logits_2_list, dim=0)
+        logits_3 = torch.cat(logits_3_list, dim=0)
+        
+        # Original return plus new logits
+        return self.speed_wps, self.route, self.language, logits_1, logits_2, logits_3
 
 
     def forward_model(self, 
@@ -245,11 +277,116 @@ class DrivingModel(pl.LightningModule):
         """
 
         adaptor_dict = self.adaptors(example)
-        adaptor_embeds = adaptor_dict["inputs"]
-        adaptor_mask = adaptor_dict['inputs_mask']
-
-        adaptor_features, adaptor_logits = self.forward_model(example.driving_input, adaptor_dict, driving_labels=example.driving_label)
-        loss_dict = self.adaptors.compute_loss(adaptor_features, adaptor_logits, adaptor_dict, example)
+        adaptor_input_embeds = adaptor_dict["inputs"] # Logic here might need adjustment if using forward_model directly
+        
+        # [MODIFIED] We reuse the logic from our NEW forward method, 
+        # but forward_model seems to be designed for training (returning adaptor_features etc).
+        # OR we can manually construct the forward pass here to be consistent.
+        
+        # Let's use the manual construction to ensure we get the classification logits + driving losses
+        
+        driving_input = example.driving_input
+        # 1. Vision + Prompt
+        adaptor_dict = self.vision_model.image_encoder.replace_placeholder_tokens(
+            adaptor_dict = adaptor_dict,
+            pixel_values = driving_input.camera_images,
+            placeholder_values = driving_input.prompt.placeholder_values,
+            wp_encoder = self.wp_encoder,
+        )
+        
+        prompt_embeds = adaptor_dict["inputs"]
+        batch_size = prompt_embeds.size(0)
+        
+        # 2. Driving Tokens
+        inputs_driving = self.adaptors.driving(driving_input)
+        
+        # 3. [PLAN B] Expand Classification Query tokens
+        class_q1 = self.class_query_1.expand(batch_size, -1, -1)
+        class_q2 = self.class_query_2.expand(batch_size, -1, -1)
+        class_q3 = self.class_query_3.expand(batch_size, -1, -1)
+        
+        # 4. Concat: Prompt + Driving + Class Queries
+        # Order: [Prompt+Vision] + [Driving Query] + [Class Q1] + [Class Q2] + [Class Q3]
+        input_embeds = torch.cat((
+            prompt_embeds, 
+            inputs_driving["inputs"],
+            class_q1,
+            class_q2,
+            class_q3
+        ), dim=1)
+        
+        # 5. LLM Forward
+        input_embeds = input_embeds.to(dtype=self.language_model.model.dtype)
+        outputs = self.language_model.model(
+            inputs_embeds=input_embeds,
+            output_hidden_states=True,
+            return_dict=True,
+        )
+        features = outputs.hidden_states[-1]
+        logits = outputs[0]
+        
+        # 6. [PLAN B] Extract Classification features from Query positions (last 3 tokens)
+        class_feat_1 = features[:, -3, :]  # Class Query 1
+        class_feat_2 = features[:, -2, :]  # Class Query 2
+        class_feat_3 = features[:, -1, :]  # Class Query 3
+        
+        l1_logits = self.classifier_head_1(class_feat_1)
+        l2_logits = self.classifier_head_2(class_feat_2)
+        l3_logits = self.classifier_head_3(class_feat_3)
+        
+        # Get classification labels from data (with fallback to zeros)
+        device = l1_logits.device
+        
+        if example.driving_label.class_label_1 is not None:
+            label_1 = example.driving_label.class_label_1.to(device)
+        else:
+            label_1 = torch.zeros(batch_size, dtype=torch.long, device=device)
+        
+        if example.driving_label.class_label_2 is not None:
+            label_2 = example.driving_label.class_label_2.to(device)
+        else:
+            label_2 = torch.zeros(batch_size, dtype=torch.long, device=device)
+            
+        if example.driving_label.class_label_3 is not None:
+            label_3 = example.driving_label.class_label_3.to(device)
+        else:
+            label_3 = torch.zeros(batch_size, dtype=torch.long, device=device)
+        
+        loss_c1 = self.classification_loss_fn(l1_logits, label_1)
+        loss_c2 = self.classification_loss_fn(l2_logits, label_2)
+        loss_c3 = self.classification_loss_fn(l3_logits, label_3)
+        
+        total_class_loss = loss_c1 + loss_c2 + loss_c3
+        
+        # 7. Driving Loss (before class queries)
+        len_driving = inputs_driving["inputs"].size(1)
+        len_class_queries = 3
+        driving_start = -(len_driving + len_class_queries)
+        driving_end = -len_class_queries
+        driving_features = features[:, driving_start:driving_end, :]
+        driving_logits = logits[:, driving_start:driving_end, :]
+        
+        # Reconstruct "adaptor_features" and "adaptor_logits" expected by compute_loss??
+        # compute_loss in AdaptorList usually expects "adaptor_features" to correspond to "adaptor_dict" split.
+        # But we changed the architecture.
+        # However, we can call self.adaptors.driving.compute_loss directly!
+        
+        driving_loss_dict = self.adaptors.driving.compute_loss(
+            driving_features, driving_logits, {}, example
+        )
+        
+        # 7. Total Loss
+        loss_dict = driving_loss_dict # Start with driving losses
+        
+        # Add classification losses to dict
+        loss_dict["loss_c1"] = loss_c1
+        loss_dict["loss_c2"] = loss_c2
+        loss_dict["loss_c3"] = loss_c3
+        loss_dict["loss_classification"] = total_class_loss
+        
+        # Sum scalar losses
+        total_loss = sum([v for k,v in loss_dict.items() if k.endswith("loss")])
+        loss_dict["loss"] = total_loss
 
         loss_dict_only_losses = {k:v for k, v in loss_dict.items() if k.endswith("loss")}
         loss_logs = {k:v for k, v in loss_dict.items() if k.endswith("log")}
