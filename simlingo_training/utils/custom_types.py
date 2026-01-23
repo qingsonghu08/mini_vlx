@@ -17,6 +17,7 @@ class DatasetOutput(NamedTuple):
     dataset: Optional[str]
     qa_templates: Optional[Tuple[str, str]] = None
     eval_infos: Optional[Dict] = None
+    class_label_all: Optional[Tuple[int, int, int]] = None
 
 class DeltaDatasetOutput(NamedTuple):
     conversation: Optional[list]
@@ -82,6 +83,7 @@ class DrivingLabel(NamedTuple):
     answer: LanguageLabel
     image_ff_org: Tensor
     eval_infos: Optional[Dict] = None
+    class_labels: Optional[Tensor] = None # 新增：[B, 3] 三个分类标签
 
 class DrivingExample(NamedTuple):
     driving_input: DrivingInput

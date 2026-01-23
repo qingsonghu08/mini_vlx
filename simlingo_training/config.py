@@ -1,5 +1,5 @@
 from dataclasses import dataclass, field
-from typing import Any, Dict, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 import time
 
 from hydra.core.config_store import ConfigStore
@@ -37,7 +37,8 @@ class DrivingModelConfig:
     speed_wps_mode: str = '2d'
     predict_route_as_wps: bool = True
 
-    _target_: str = "simlingo_training.models.driving.DrivingModel"
+    # _target_: str = "simlingo_training.models.driving.DrivingModel"
+    _target_: str = "simlingo_training.models.driving_class.DrivingModel"
 
 
 @dataclass
@@ -50,6 +51,8 @@ class DatasetBaseConfig:
 
     use_commentary: bool = False
     use_qa: bool = False
+    use_classification: bool = False
+    num_classes: Optional[List[int]] = field(default_factory=lambda: [8, 7, 10])
     qa_augmentation: bool = True
     commentary_augmentation: bool = True
     use_old_towns: bool = False
@@ -123,6 +126,9 @@ class TrainConfig:
 
     resume: bool = False
     resume_path: Optional[str] = None
+
+    use_classification: bool = False
+    num_classes: Optional[List[int]] = field(default_factory=lambda: [8, 7, 10])
 
     debug: bool = False
     overfit: int = 0

@@ -92,184 +92,14 @@ class WaypointInputAdaptor(nn.Module):
         x = self.mlp(x)
         return x
 
-class DeltaAdaptor(nn.Module):
-    def __init__(self, 
-                hidden_size: int, 
-                mlp_dim=256, 
-                predict_route_as_wps=False, 
-                speed_wps_mode=False,
-            ):
-        super().__init__()
-        self.heads = {}
-        self.order = []
-
-        self.speed_wps_mode = speed_wps_mode
-        self.predict_route_as_wps = predict_route_as_wps
-
-        if predict_route_as_wps:
-            self.future_waypoints = 20
-            self.query_embeds_wps = nn.Parameter(0.02 * torch.randn((1, self.future_waypoints, hidden_size)))
-            self.route_head = nn.Sequential(
-                nn.Linear(hidden_size, mlp_dim*2), nn.SiLU(True),nn.Linear(mlp_dim*2, mlp_dim), nn.SiLU(True), nn.Linear(mlp_dim, 2, bias=False)
-            )
-            
-            self.queries = {'route': self.query_embeds_wps}
-            self.sizes = {'route': self.future_waypoints}
-            self.heads["route"] = self.route_head
-            self.order.append('route')
-
-        if speed_wps_mode == '2d':
-            dim = 2
-        elif speed_wps_mode == '1d':
-            dim = 1
-        else:
-            raise ValueError(f"speed_wps_mode must be '1d' or '2d', not {speed_wps_mode}")
-        self.future_speed_waypoints = 10 #TODO: read from config
-        self.query_embeds_speed = nn.Parameter(0.02 * torch.randn((1, self.future_speed_waypoints, hidden_size)))
-        self.speed_wps_head = nn.Sequential(
-                nn.Linear(hidden_size, mlp_dim), nn.SiLU(True), nn.Linear(mlp_dim, dim, bias=False)
-            )
-        self.heads["speed_wps"] = self.speed_wps_head
-        self.queries['speed_wps'] = self.query_embeds_speed
-        self.sizes['speed_wps'] = self.future_speed_waypoints
-        self.order.append('speed_wps')
-
-
-    def forward(self, 
-            driving_example: DrivingExample,
-            **kwargs
-            ) -> Dict[str, Tensor]:
-
-        try:
-            delta_input = driving_example.delta_input
-        except AttributeError:
-            delta_input = driving_example
-        
-        b = delta_input.rough_waypoints.shape[0]
-        inputs = None
-
-        for input_type in self.order:
-            query_embed = self.queries[input_type]
-            if inputs is None:
-                inputs = query_embed.expand(b, -1, -1)
-            else:
-                inputs = torch.cat((inputs, query_embed.expand(b, -1, -1)), dim=1)
-
-        inputs_mask = torch.ones_like(inputs[:, :, 0], dtype=torch.bool)
-
-        return {"inputs": inputs, "inputs_mask": inputs_mask}
-
-    def get_predictions(
-        self, 
-        features: Tensor,
-        logits: Optional[Tensor] = None
-    ) -> Dict:
-
-        current_index = 0
-        predictions = {}
-        for i, input_type in enumerate(self.order):
-            size = self.sizes[input_type]
-
-            feature = features[:, current_index: current_index + size]
-            prediction = self.heads[input_type](feature).cumsum(1)
-
-            predictions[input_type] = prediction
-            current_index += size
-        
-        return predictions
-
-
-    def compute_loss(
-        self, adaptor_features: Tensor, adaptor_logits: Tensor, _inputs: Dict[str, Tensor], example: DrivingExample
-    ) -> Dict[str, Tuple[Tensor, Tensor]]:
-        label = example.driving_label
-        assert label is not None
-        
-        if self.predict_route_as_wps:
-            label_route = label.path
-        else:
-            label_route = None
-
-        if self.speed_wps_mode == '2d':
-            label_speed_wps = label.waypoints[:, : self.future_waypoints + 1]
-        elif self.speed_wps_mode == '1d':
-            label_speed_wps = label.waypoints_1d
-        else:
-            label_speed_wps = None
-
-        current_index = 0
-        loss_dict = {}
-        for i, input_type in enumerate(self.order):
-            size = self.sizes[input_type]
-            features_tmp = adaptor_features[:, current_index: current_index + size]
-            label = locals()[f'label_{input_type}']
-
-            prediction = self.heads[input_type](features_tmp).cumsum(1)
-            loss = F.smooth_l1_loss(prediction, label, reduction="none").sum(-1)
-            
-            # if input_type == 'waypoints' and self.predict_route_as_wps:
-            #     # compute cross track error
-            #     cte = cross_track_error(prediction, label_waypoints)
-            #     loss_dict[f"{input_type}_cte_loss"] = (cte, torch.ones_like(cte, dtype=torch.long))
-
-            loss_dict[f"{input_type}_loss"] = (loss, torch.ones_like(loss, dtype=torch.long))
-            loss_dict[f"{input_type}_prediction"] = prediction
-            loss_dict[f"{input_type}_label"] = label
-            current_index += size
-
-        return loss_dict
-    
-    def compute_loss_delta(
-        self, adaptor_features: Tensor, adaptor_logits: Tensor, _inputs: Dict[str, Tensor], example: DrivingExample,
-        rough_waypoints: Tensor, rough_speed_waypoints: Tensor,
-    ) -> Dict[str, Tuple[Tensor, Tensor]]:
-        label = example.driving_label
-        assert label is not None
-        
-        if self.predict_route_as_wps:
-            label_route = label.path
-        else:
-            label_route = None
-
-        if self.speed_wps_mode == '2d':
-            label_speed_wps = label.waypoints[:, : self.future_waypoints + 1]
-        elif self.speed_wps_mode == '1d':
-            label_speed_wps = label.waypoints_1d
-        else:
-            label_speed_wps = None
-
-        current_index = 0
-        loss_dict = {}
-        for i, input_type in enumerate(self.order):
-            size = self.sizes[input_type]
-            features_tmp = adaptor_features[:, current_index: current_index + size]
-            label = locals()[f'label_{input_type}']
-            if input_type == 'route':
-                label = label - rough_waypoints
-            else:
-                label = label - rough_speed_waypoints
-
-            prediction = self.heads[input_type](features_tmp).cumsum(1)
-            loss = F.smooth_l1_loss(prediction, label, reduction="none").sum(-1)
-            
-            # if input_type == 'waypoints' and self.predict_route_as_wps:
-            #     # compute cross track error
-            #     cte = cross_track_error(prediction, label_waypoints)
-            #     loss_dict[f"{input_type}_cte_loss"] = (cte, torch.ones_like(cte, dtype=torch.long))
-
-            loss_dict[f"{input_type}_loss"] = (loss, torch.ones_like(loss, dtype=torch.long))
-            loss_dict[f"{input_type}_prediction"] = prediction
-            loss_dict[f"{input_type}_label"] = label
-            current_index += size
-
-        return loss_dict
-
 class DrivingAdaptor(nn.Module):
     def __init__(self, 
                 hidden_size: int, 
                 mlp_dim=256, 
                 predict_route_as_wps=False, 
                 speed_wps_mode=False,
+                use_classification=False,  # 新增参数
+                num_classes=[8, 7, 10],     # 新增：三个分类头的类别数
             ):
         super().__init__()
         self.heads = {}
@@ -277,6 +107,7 @@ class DrivingAdaptor(nn.Module):
 
         self.speed_wps_mode = speed_wps_mode
         self.predict_route_as_wps = predict_route_as_wps
+        self.use_classification = use_classification  # 新增
 
         if predict_route_as_wps:
             self.future_waypoints = 20
@@ -305,6 +136,31 @@ class DrivingAdaptor(nn.Module):
         self.queries['speed_wps'] = self.query_embeds_speed
         self.sizes['speed_wps'] = self.future_speed_waypoints
         self.order.append('speed_wps')
+
+        # 新增：分类任务的 query 和 head
+        if use_classification:
+            self.num_classes = num_classes
+            # 3个query tokens，每个对应一个分类任务
+            self.query_embeds_cls = nn.Parameter(0.02 * torch.randn((1, 3, hidden_size)))
+            
+            # 三个分类头
+            self.cls_head_1 = nn.Sequential(
+                nn.Linear(hidden_size, mlp_dim), nn.SiLU(True),
+                nn.Linear(mlp_dim, num_classes[0])  # action_route: 8类
+            )
+            self.cls_head_2 = nn.Sequential(
+                nn.Linear(hidden_size, mlp_dim), nn.SiLU(True),
+                nn.Linear(mlp_dim, num_classes[1])  # action_speed: 7类
+            )
+            self.cls_head_3 = nn.Sequential(
+                nn.Linear(hidden_size, mlp_dim), nn.SiLU(True),
+                nn.Linear(mlp_dim, num_classes[2])  # reason_speed: 10类
+            )
+            
+            self.heads["classification"] = [self.cls_head_1, self.cls_head_2, self.cls_head_3]
+            self.queries['classification'] = self.query_embeds_cls
+            self.sizes['classification'] = 3
+            self.order.append('classification')
 
 
     def forward(self, 
@@ -326,7 +182,6 @@ class DrivingAdaptor(nn.Module):
                 inputs = query_embed.expand(b, -1, -1)
             else:
                 inputs = torch.cat((inputs, query_embed.expand(b, -1, -1)), dim=1)
-
         inputs_mask = torch.ones_like(inputs[:, :, 0], dtype=torch.bool)
 
         return {"inputs": inputs, "inputs_mask": inputs_mask}
@@ -343,9 +198,20 @@ class DrivingAdaptor(nn.Module):
             size = self.sizes[input_type]
 
             feature = features[:, current_index: current_index + size]
-            prediction = self.heads[input_type](feature).cumsum(1)
-
-            predictions[input_type] = prediction
+            
+            if input_type == 'classification':  # 新增
+                # 分类任务：每个query token对应一个分类头
+                pred_cls_1 = self.heads[input_type][0](feature[:, 0])  # [B, num_classes[0]]
+                pred_cls_2 = self.heads[input_type][1](feature[:, 1])  # [B, num_classes[1]]
+                pred_cls_3 = self.heads[input_type][2](feature[:, 2])  # [B, num_classes[2]]
+                predictions['cls_action_route'] = pred_cls_1
+                predictions['cls_action_speed'] = pred_cls_2
+                predictions['cls_reason_speed'] = pred_cls_3
+            else:
+                # 原有的回归任务
+                prediction = self.heads[input_type](feature).cumsum(1)
+                predictions[input_type] = prediction
+            
             current_index += size
         
         return predictions
@@ -374,19 +240,53 @@ class DrivingAdaptor(nn.Module):
         for i, input_type in enumerate(self.order):
             size = self.sizes[input_type]
             features_tmp = adaptor_features[:, current_index: current_index + size]
-            label = locals()[f'label_{input_type}']
-
-            prediction = self.heads[input_type](features_tmp).cumsum(1)
-            loss = F.smooth_l1_loss(prediction, label, reduction="none").sum(-1)
             
-            # if input_type == 'waypoints' and self.predict_route_as_wps:
-            #     # compute cross track error
-            #     cte = cross_track_error(prediction, label_waypoints)
-            #     loss_dict[f"{input_type}_cte_loss"] = (cte, torch.ones_like(cte, dtype=torch.long))
+            if input_type == 'classification':  # 新增
+                # 分类任务的loss
+                # label.class_labels 是 [B, 3] 的tensor
+                class_labels = label.class_labels  # [B, 3]
+                
+                # 获取三个分类头的预测
+                pred_cls_1 = self.heads[input_type][0](features_tmp[:, 0])
+                pred_cls_2 = self.heads[input_type][1](features_tmp[:, 1])
+                pred_cls_3 = self.heads[input_type][2](features_tmp[:, 2])
+                
+                # 计算交叉熵损失
+                # 过滤掉标签为-1的样本（没有分类标签）
+                valid_mask_1 = class_labels[:, 0] != -1
+                valid_mask_2 = class_labels[:, 1] != -1
+                valid_mask_3 = class_labels[:, 2] != -1
+                
+                loss_cls_1 = F.cross_entropy(pred_cls_1, class_labels[:, 0], ignore_index=-1, reduction="none")
+                loss_cls_2 = F.cross_entropy(pred_cls_2, class_labels[:, 1], ignore_index=-1, reduction="none")
+                loss_cls_3 = F.cross_entropy(pred_cls_3, class_labels[:, 2], ignore_index=-1, reduction="none")
+                
+                loss_dict["cls_action_route_loss"] = (loss_cls_1, valid_mask_1.long())
+                loss_dict["cls_action_speed_loss"] = (loss_cls_2, valid_mask_2.long())
+                loss_dict["cls_reason_speed_loss"] = (loss_cls_3, valid_mask_3.long())
+                
+                # 保存预测和标签用于评估
+                loss_dict["cls_action_route_prediction"] = pred_cls_1
+                loss_dict["cls_action_speed_prediction"] = pred_cls_2
+                loss_dict["cls_reason_speed_prediction"] = pred_cls_3
+                loss_dict["cls_action_route_label"] = class_labels[:, 0]
+                loss_dict["cls_action_speed_label"] = class_labels[:, 1]
+                loss_dict["cls_reason_speed_label"] = class_labels[:, 2]
+            else:
+                # 原有的回归任务
+                label_tmp = locals()[f'label_{input_type}']
+                prediction = self.heads[input_type](features_tmp).cumsum(1)
+                loss = F.smooth_l1_loss(prediction, label_tmp, reduction="none").sum(-1)
+                
+                # if input_type == 'waypoints' and self.predict_route_as_wps:
+                #     # compute cross track error
+                #     cte = cross_track_error(prediction, label_waypoints)
+                #     loss_dict[f"{input_type}_cte_loss"] = (cte, torch.ones_like(cte, dtype=torch.long))
 
-            loss_dict[f"{input_type}_loss"] = (loss, torch.ones_like(loss, dtype=torch.long))
-            loss_dict[f"{input_type}_prediction"] = prediction
-            loss_dict[f"{input_type}_label"] = label
+                loss_dict[f"{input_type}_loss"] = (loss, torch.ones_like(loss, dtype=torch.long))
+                loss_dict[f"{input_type}_prediction"] = prediction
+                loss_dict[f"{input_type}_label"] = label_tmp
+            
             current_index += size
 
         return loss_dict
@@ -418,58 +318,6 @@ class LanguageAdaptor(nn.Module):
             label = driving_input.prompt_inference
         else:
             label = driving_input.prompt
-            
-        if label is not None:
-            ids = label.phrase_ids.long()
-            ids_valid = label.phrase_valid  # true => is fed into model
-            ids_mask = label.loss_masking # true => takes part in loss
-
-        inputs = self.embed_tokens(ids.clamp(min=0, max=self.embed_tokens.num_embeddings - 1))
-        return {"inputs": inputs, "inputs_mask": ids_valid, "_ids": ids, "_ids_mask": ids_mask}
-
-    def compute_loss(
-        self, adaptor_features: Tensor, adaptor_logits: Tensor, inputs: Dict[str, Tensor], example: DrivingExample
-    ) -> Dict[str, Tuple[Tensor, Tensor]]:
-        del example
-
-        if adaptor_logits is None:
-            adaptor_logits = self.lm_head(outputs[:, :-1])
-        else:
-            adaptor_logits = adaptor_logits[:, :-1]
-        labels = torch.where(inputs["_ids_mask"], inputs["_ids"], -1)
-        # Shift by 1 for next token prediction
-        labels = labels[:, 1:]
-        language_loss = F.cross_entropy(
-            adaptor_logits.flatten(0, -2), labels.flatten(), ignore_index=-1, reduction="none"
-        ).view_as(labels)
-        return {"language_loss": (language_loss, labels.ne(-1))}
-
-class DeltaLanguageAdaptor(nn.Module):
-    def __init__(self, language_model):
-        super().__init__()
-        self.embed_tokens = language_model.model.embed_tokens
-        if hasattr(language_model.model, "lm_head"):
-            self.lm_head = language_model.model.lm_head
-        elif hasattr(language_model.model, "embed_out"):
-            self.lm_head = language_model.model.embed_out
-        elif hasattr(language_model.model.base_model.model, 'output'):
-            self.lm_head = language_model.model.base_model.model.output
-        else:
-            raise ValueError("Language model must have `lm_head` or `embed_out` attribute.")
-
-
-    def forward(self, example: DeltaExample, inference=False, **kwargs) -> Dict[str, Tensor]:
-        try:
-            delta_input = example.delta_input
-        except AttributeError:
-            delta_input = example
-            
-        b = delta_input.rough_waypoints.size(0)
-        
-        if inference:
-            label = delta_input.delta_prompt_inference
-        else:
-            label = delta_input.delta_prompt
             
         if label is not None:
             ids = label.phrase_ids.long()
@@ -574,133 +422,6 @@ class AdaptorList(nn.Module):
             adaptor_features = features_by_adaptor[key]
             adaptor_logits = logits_by_adaptor[key]
             losses = adaptor.compute_loss(adaptor_features, adaptor_logits, adaptor_input_dict, example)
-            loss_dict.update(losses)
-
-        return loss_dict
-
-    def split_outputs_by_adaptor(self, input_dict: Dict[str, Tensor], outputs: Tensor) -> Dict[str, Tensor]:
-        """
-        Splits the output tensor into the correct output for each adaptor, according to the
-        split_sizes in the input_dict.
-        """
-        # First reverse permutation
-        inv_perm = input_dict["perm"].argsort(-1)
-        arange = torch.arange(inv_perm.size(0), device=inv_perm.device)[:, None]
-        outputs = outputs[arange, inv_perm]
-
-        # Now split output for each adaptor
-        split_sizes = [int(x) for x in input_dict["split_sizes"]]
-        outputs_list = list(outputs.split(split_sizes, dim=1))
-        return {key: outputs_list[i] for i, key in enumerate(self.adaptors.keys())}
-
-class DeltaAdaptorList(nn.Module):
-    """
-    Each adaptor is responsible for converting a driving example
-    to a sequence of tokens and computing the loss on the token outputs.
-    Adaptors are only used during training.
-    """
-
-    def __init__(
-        self,
-        delta: Optional[DeltaAdaptor] = None,
-        language: Optional[LanguageAdaptor] = None,
-    ):
-        super().__init__()
-        self.driving = delta
-        self.language = language
-
-    @property
-    def adaptors(self):
-        dct: Dict[str, Adaptor] = {}
-        if self.language is not None:
-            dct["language"] = self.language
-        if self.driving is not None:
-            dct["driving"] = self.driving
-        return dct
-
-    def forward(self, example: DeltaExample, **kwargs) -> Dict[str, Tensor]:
-        """
-        Construct input embeddings for the given driving example.
-        """
-
-        input_dict: Dict[str, Tensor] = {}
-        inputs_list: List[Tensor] = []
-        inputs_mask_list: List[Tensor] = []
-
-        for key, adaptor in self.adaptors.items():
-            adaptor_input_dict = adaptor.forward(example, **kwargs)
-            inputs_list.append(adaptor_input_dict["inputs"])
-            inputs_mask_list.append(adaptor_input_dict["inputs_mask"])
-            input_dict.update({key + "_" + k: v for k, v in adaptor_input_dict.items()})
-
-        inputs = torch.cat(inputs_list, dim=1)
-        inputs_mask = torch.cat(inputs_mask_list, dim=1)
-        split_sizes = torch.as_tensor([x.size(1) for x in inputs_list])
-        arange = torch.arange(inputs.size(0), device=inputs.device)[:, None]
-
-        # Apply random permutation of modalities during training
-        rand_perm = torch.arange(inputs.size(1), device=inputs.device).expand(inputs.size(0), -1)
-        # Apply permutation to move invalid tokens to end of sequence
-        valid_perm = inputs_mask[arange, rand_perm].byte().argsort(dim=-1, descending=True, stable=True)
-        perm = rand_perm.gather(1, valid_perm)
-
-        input_dict["inputs"] = inputs[arange, perm]
-        input_dict["inputs_mask"] = inputs_mask[arange, perm]
-        input_dict["perm"] = perm
-        input_dict["split_sizes"] = split_sizes
-        return input_dict
-
-    def compute_loss(
-        self, features: Tensor, logits: Tensor, input_dict: Dict[str, Tensor], example: DrivingExample
-    ) -> Dict[str, Tuple[Tensor, Tensor]]:
-        """
-        Distributes the output embeddings from the transformer to
-        the correct loss function and returns a dictionary of losses.
-        """
-
-        features_by_adaptor = self.split_outputs_by_adaptor(input_dict, features)
-        logits_by_adaptor = self.split_outputs_by_adaptor(input_dict, logits)
-
-        loss_dict: Dict[str, Tuple[Tensor, Tensor]] = {}
-
-        # Compute loss in each adaptor
-        loss_dict: Dict[str, Tuple[Tensor, Tensor]] = {}
-        for key, adaptor in self.adaptors.items():
-            adaptor_input_dict = _gather_from_dict(input_dict, key + "_")
-            adaptor_features = features_by_adaptor[key]
-            adaptor_logits = logits_by_adaptor[key]
-            losses = adaptor.compute_loss(adaptor_features, adaptor_logits, adaptor_input_dict, example)
-            loss_dict.update(losses)
-
-        return loss_dict
-    def compute_loss_delta(
-        self, features: Tensor, logits: Tensor, input_dict: Dict[str, Tensor], example: DrivingExample,
-        rough_waypoints: Tensor, rough_speed_waypoints: Tensor,
-    ) -> Dict[str, Tuple[Tensor, Tensor]]:
-        """
-        Distributes the output embeddings from the transformer to
-        the correct loss function and returns a dictionary of losses.
-        """
-
-        features_by_adaptor = self.split_outputs_by_adaptor(input_dict, features)
-        logits_by_adaptor = self.split_outputs_by_adaptor(input_dict, logits)
-
-        loss_dict: Dict[str, Tuple[Tensor, Tensor]] = {}
-
-        # Compute loss in each adaptor
-        loss_dict: Dict[str, Tuple[Tensor, Tensor]] = {}
-        for key, adaptor in self.adaptors.items():
-            adaptor_input_dict = _gather_from_dict(input_dict, key + "_")
-            adaptor_features = features_by_adaptor[key]
-            adaptor_logits = logits_by_adaptor[key]
-
-            if key == 'driving':
-                losses = adaptor.compute_loss_delta(
-                    adaptor_features, adaptor_logits, adaptor_input_dict, example,
-                    rough_waypoints, rough_speed_waypoints,
-                )
-            else:
-                losses = adaptor.compute_loss(adaptor_features, adaptor_logits, adaptor_input_dict, example)
             loss_dict.update(losses)
 
         return loss_dict

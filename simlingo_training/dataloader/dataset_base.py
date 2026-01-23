@@ -70,7 +70,14 @@ class BaseDataset(Dataset):  # pylint: disable=locally-disabled, invalid-name
 
         fail_reasons = {}
 
-        repo_path = get_original_cwd()
+        # repo_path = get_original_cwd()
+
+        # Safely get repo path: try get_original_cwd() first (when Hydra is initialized),
+        # fallback to os.getcwd() for debug/direct script execution
+        try:
+            repo_path = get_original_cwd()
+        except (RuntimeError, ValueError):
+            repo_path = os.getcwd()
         
         # load templates
         template_file = f"{repo_path}/data/augmented_templates/commentary_augmented.json"
@@ -228,7 +235,6 @@ class BaseDataset(Dataset):  # pylint: disable=locally-disabled, invalid-name
         print(f'Use {len(route_dirs)} routes.')
 
 
-
         if BUCKET2DATA is None:
             for sub_root in tqdm(route_dirs, file=sys.stdout):
 
@@ -280,6 +286,7 @@ class BaseDataset(Dataset):  # pylint: disable=locally-disabled, invalid-name
                 #     else:
                 #         fail_reasons["no_rgb_folder"] += 1
                 #     continue
+
 
                 num_seq = len(os.listdir(route_dir + f'/{self.rgb_folder}'))
 

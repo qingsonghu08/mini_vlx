@@ -228,6 +228,60 @@ class Data_Driving(BaseDataset):  # pylint: disable=locally-disabled, invalid-na
                             print(f"WARNING: {qa_answer} not in a_augment. Using default answer.")
                             qa_answer = qa_answer_org
 
+
+        #####################################################
+        ################# classification_3head ##################
+        #####################################################
+        classification_exists = False
+        class_label_all = None
+        # self.use_classification = True
+        if self.use_classification:
+            # print(measurement_file_current, '******************')
+            # Extract the relative path after simlingo_v2_2025_01_10
+            # Original: /data/datasets/driving/simlingo_data/simlingo_v2_2025_01_10/data/simlingo/...
+            # Target: /data/workspace/UHQ4SGH/mini_vlx/database/simlingo_v2_2025_01_10/classification_3head/simlingo/...
+            if 'simlingo_v2_2025_01_10' in measurement_file_current:
+                # Extract path after simlingo_v2_2025_01_10/data/simlingo
+                parts = measurement_file_current.split('simlingo_v2_2025_01_10/data/simlingo/')
+                if len(parts) == 2:
+                    relative_path = parts[1]
+                    classification_file_path = f"/data/workspace/UHQ4SGH/mini_vlx/database/simlingo_v2_2025_01_10/classification_3head/simlingo/{relative_path}"
+                    classification_file_path = classification_file_path.replace('measurements', 'classification')
+                    # exit()
+                    # do not use evaluation routes!!!  后续考虑，val是否需要加载分类器
+                    try:
+                        with gzip.open(classification_file_path, 'rt') as f:
+                            classification_file = ujson.load(f)
+                            classification_exists = True
+                    except (FileNotFoundError, ujson.JSONDecodeError):
+                        classification_exists = False
+                        classification_file = None
+
+                    if classification_file is not None:
+                        class_label1 = classification_file['action_route']["class_id"]
+                        class_label2 = classification_file['action_speed']["class_id"]
+                        class_label3 = classification_file['reason_speed']["class_id"]
+                        class_label_all = (class_label1, class_label2, class_label3)
+                        # print(class_label_all, '=================class labels=================')
+
+        # {
+        #     "image": "/data/.../rgb/0123.jpg",
+        #     "scenario_name": "ParkingExit",
+        #     "frame_number": 123,
+        #     "action_route": {
+        #         "class_id": 1,
+        #         "class_name": "Exit"
+        #     },
+        #     "action_speed": {
+        #         "class_id": 5,
+        #         "class_name": "Decelerate"
+        #     },
+        #     "reason_speed": {
+        #         "class_id": 3,
+        #         "class_name": "StayBehindVehicle"
+        #     }
+        # }
+
         ######################################################
         ######## load navigational_conditioning ########
         ######################################################
@@ -316,6 +370,7 @@ class Data_Driving(BaseDataset):  # pylint: disable=locally-disabled, invalid-na
             placeholder_values = placeholder_values,
             measurement_path = data['measurement_path'],
             dataset = 'driving',
+            class_label_all = class_label_all,
         )
         
         if VIZ_DATA:
@@ -334,12 +389,17 @@ if __name__ == "__main__":
     torch.manual_seed(seed)
     random.seed(seed)
     
-
-    initialize(config_path="../config")
+    # Initialize Hydra with version_base specified (avoids warning)
+    initialize(config_path="../config", version_base="1.1")
     cfg = compose(config_name="config")
     
-    cfg.data_module.base_dataset.use_commentary = True
-    cfg.data_module.base_dataset.use_qa = True
+    # cfg.data_module.base_dataset.use_commentary = True
+    # cfg.data_module.base_dataset.use_qa = True
+    # cfg.data_module.base_dataset.img_shift_augmentation = False
+
+    cfg.data_module.base_dataset.use_commentary = False
+    cfg.data_module.base_dataset.use_qa = False
+    cfg.data_module.base_dataset.use_classification = True
     cfg.data_module.base_dataset.img_shift_augmentation = False
 
     print('Test Dataset')
@@ -350,10 +410,12 @@ if __name__ == "__main__":
                         **cfg.data_module.base_dataset,
     )
 
+    
+
     for i in range(len(dataset)):
         # shuffle
         # i = np.random.randint(0, len(dataset))
         data = dataset[i]
-        # print(data)
-        # if i == 100:
-        #     break
+        print(data)
+        if i > 1:
+            break

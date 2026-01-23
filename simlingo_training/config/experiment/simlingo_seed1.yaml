@@ -18,16 +18,18 @@ model:
     variant: 'OpenGVLab/InternVL2-1B'
 
 data_module:
-  batch_size: 6 #12
-  num_workers: 8
+  batch_size: 8 #12
+  num_workers: 2
   # dreamer_dataset: null
   base_dataset:
     data_path: database/simlingo_v2_2025_01_10
     bucket_path: database/bucketsv2_simlingo
     pred_len: 11
     cut_bottom_quarter: True
-    use_commentary: True
-    use_qa: True
+    use_commentary: False
+    use_qa: False
+    use_classification: True
+    num_classes: [8, 7, 10]
     qa_augmentation: True
     img_shift_augmentation: True
     img_shift_augmentation_prob: 0.5
@@ -38,6 +40,10 @@ data_module:
     use_town13: True
 
     use_safety_flag: True
+
+# # config.yaml
+# use_classification: true
+# num_classes: [8, 7, 10]  # action_route, action_speed, reason_speed的类别数
 
 max_epochs: 15
 val_every_n_epochs: 2

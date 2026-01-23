@@ -326,6 +326,15 @@ class DataModule(LightningDataModule):
                 prompt=prompt_languagelabel,
                 prompt_inference=prompt_question_languagelabel,
             )
+        # 新增：收集分类标签
+        class_labels = []
+        for i in range(BS):
+            if data[i].class_label_all is not None:
+                class_labels.append(data[i].class_label_all)
+            else:
+                class_labels.append((-1, -1, -1))  # 使用-1表示没有标签
+        class_labels = torch.tensor(class_labels, dtype=torch.long)  # [B, 3]
+
 
         driving_label=DrivingLabel(
                 waypoints=waypoints,
@@ -333,6 +342,7 @@ class DataModule(LightningDataModule):
                 answer=answer_label,
                 image_ff_org=image_ff_org,
                 eval_infos=eval_infos,
+                class_labels=class_labels,  # 新增
             )
             
         return DrivingExample(
