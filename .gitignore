@@ -9,6 +9,10 @@ eval_results/
 pretrained/
 models/
 
+# Keep code under `simlingo_training/models` tracked (do not ignore)
+!/simlingo_training/models/
+!/simlingo_training/models/**
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
