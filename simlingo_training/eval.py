@@ -20,8 +20,8 @@ def main(cfg: TrainConfig):
     pl.seed_everything(42)
     
     # eval_mode = "QA"
-    # eval_mode = "commentary"
-    eval_mode = "Dreaming"
+    eval_mode = "commentary"
+    # eval_mode = "Dreaming"
 
     qa_dataset = cfg.data_module.qa_dataset
     insteval_dataset = cfg.data_module.insteval_dataset
@@ -68,7 +68,8 @@ def main(cfg: TrainConfig):
         processor = AutoTokenizer.from_pretrained(cfg.model.language_model.variant, trust_remote_code=True, use_fast=False)
     else:
         processor = AutoProcessor.from_pretrained(cfg.model.language_model.variant, trust_remote_code=True, use_fast=False)
-    model_type_name = cfg.model.vision_model.variant.split('/')[1]
+    # model_type_name = cfg.model.vision_model.variant.split('/')[1]
+    model_type_name = cfg.model.vision_model.variant.split('/')[-1]
     cache_dir = f"pretrained/{(model_type_name)}"
     
     data_module = hydra.utils.instantiate(
@@ -79,7 +80,7 @@ def main(cfg: TrainConfig):
         predict=True,
         _recursive_=False
     )
-    
+
     model = hydra.utils.instantiate(
         cfg.model,
         cfg_data_module=cfg.data_module,

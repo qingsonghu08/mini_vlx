@@ -9,7 +9,7 @@ Install environment from `environment.yml`
 - softlink `/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/simlingo_data` to `./database`
 - softlink `/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models` to `./models`
 - softlink `/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained` to `./pretrained`
-
+<!-- ln -s /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained ./ -->
 
 ## Closed-loop evaluation on Bench2Drive
 

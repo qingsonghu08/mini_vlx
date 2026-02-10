@@ -29,8 +29,8 @@ def main(cfg: TrainConfig):
     
     cfg.wandb_name = f"{cfg.wandb_name}_{cfg.name}"
     
-    processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
-    model_type_name = cfg.model.vision_model.variant.split('/')[1]
+    processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True, local_files_only=True)
+    model_type_name = cfg.model.vision_model.variant.split('/')[-1]
     cache_dir = None #f"pretrained/{(model_type_name)}"
 
     

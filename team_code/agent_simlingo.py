@@ -153,7 +153,11 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
         self.cfg = cfg
         self.cfg.model.vision_model.use_global_img = cfg.data_module.use_global_img
     
+        # print(cfg.model.vision_model.variant, '====cfg.model.vision_model.variant path3 ====')
         processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
+
+        # variant = "/home/uhq4sgh/code/mini_vlx/pretrained/InternVL2-1B"
+        # processor = AutoProcessor.from_pretrained(variant, trust_remote_code=True)
         if 'tokenizer' in processor.__dict__:
                 self.tokenizer = processor.tokenizer
         else:
@@ -566,34 +570,57 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
         self.prompt = prompt
         
         conversation_all = [
-                {
-                "role": "user",
-                "content": [
-                        {"type": "text", "text": prompt},
-                        {"type": "image"},
-                        ],
-                },
-                {
-                "role": "assistant",
-                "content": [
-                        {"type": "text", "text": "Waypoints:"},
-                        ],
-                },
+            {
+            "role": "user",
+            "content": [
+                    {"type": "text", "text": prompt},
+                    {"type": "image"},
+                    ],
+            },
+            {
+            "role": "assistant",
+            "content": [
+                    {"type": "text", "text": "Waypoints:"},
+                    ],
+            },
         ]
         conv_batch_list = [conversation_all]
         questions = []
         for conv in conv_batch_list:
-                for i in range(len(conv)):
-                        questions.append(conv[i]['content'][0]['text'])
-                        conv[i]['content'] = conv[i]['content'][0]['text']
+            for i in range(len(conv)):
+                questions.append(conv[i]['content'][0]['text'])
+                conv[i]['content'] = conv[i]['content'][0]['text']
                         
-        cache_dir = f"pretrained/{(self.cfg.model.vision_model.variant.split('/')[1])}"
+        cache_dir = f"pretrained/{(self.cfg.model.vision_model.variant.split('/')[-1])}"
         # get absolute path from workspace dir not wokring dir
         cache_dir = to_absolute_path(cache_dir)
         model_path = f"{cache_dir}/conversation.py"
+        # print(model_path, '==model_path1==')
         if not os.path.exists(model_path):
-                from huggingface_hub import snapshot_download
-                snapshot_download(repo_id=self.cfg.model.vision_model.variant, local_dir=cache_dir)
+            # print(model_path, '==model_path2==')
+            from huggingface_hub import snapshot_download
+            snapshot_download(repo_id=self.cfg.model.vision_model.variant, local_dir=cache_dir)
+
+        # # 1. 获取模型标识或路径
+        # variant = self.cfg.model.vision_model.variant
+
+        # # 2. 判断是本地路径还是远程 Repo ID
+        # if os.path.isdir(variant):
+        #     # 如果 variant 本身就是一个存在的目录，直接使用它作为 cache_dir
+        #     cache_dir = os.path.abspath(variant)
+        #     model_path = os.path.join(cache_dir, "conversation.py")
+        #     print(f"Using local model directory: {cache_dir}")
+        # else:
+        #     # 如果是 "OpenGVLab/InternVL2-1B" 这种格式，保留原有的逻辑
+        #     model_name = variant.split('/')[-1] # 使用 -1 兼容性更好
+        #     cache_dir = to_absolute_path(f"pretrained/{model_name}")
+            
+        #     # 只有当本地没有文件时，才尝试下载
+        #     model_path = os.path.join(cache_dir, "conversation.py")
+        #     if not os.path.exists(model_path):
+        #         print(f"Model not found at {cache_dir}, attempting to download...")
+        #         from huggingface_hub import snapshot_download
+        #         snapshot_download(repo_id=variant, local_dir=cache_dir)
                 
         #import from file from model_path
         spec = importlib.util.spec_from_file_location('get_conv_template', model_path)
@@ -975,7 +1002,8 @@ class ShadowLingoAgent(autonomous_agent.AutonomousAgent):
             cfg = OmegaConf.load(file)
         self.cfg = cfg
         self.cfg.model.vision_model.use_global_img = cfg.data_module.use_global_img
-    
+
+
         processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
         if 'tokenizer' in processor.__dict__:
                 self.tokenizer = processor.tokenizer

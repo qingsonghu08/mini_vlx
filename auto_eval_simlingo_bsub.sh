@@ -5,20 +5,20 @@
 set -e  # exit when error
 
 # parameters you need to change!
-REPO_PATH="/home/hin4sgh/mini_vlx"
+REPO_PATH="/home/uhq4sgh/code/mini_vlx"
 CARLA_ROOT="/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla"
-USERNAME="hin4sgh"
-OUT_ROOT="simlingo_delta_quiet"
+USERNAME="uhq4sgh"
+OUT_ROOT="simlingo_eval"
 
 # parameters you may want to change
-MODEL_CHECKPOINT="models/ALA_dream/checkpoints/last.ckpt/ALA_dream_1_model_013.pt"
+MODEL_CHECKPOINT="models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
 # MODEL_CHECKPOINT="outputs/2025_08_22_22_24_59_simlingo_seed1/checkpoints/epoch=013.ckpt/pytorch_model.pt"
 SEEDS=(1)
 # SEEDS=(1 2 3)
 TRIES=3
-AGENT_FILE="team_code/agent_simlingo_delta.py"
+AGENT_FILE="team_code/agent_simlingo.py"
 MAX_PARALLEL_JOBS=20
-#COMPUTE_NODE=w090
+#COMPUTE_NODE=w090  # 已经取消，变成无效参数了
 COMPUTE_NODE=w24n07
 ONLY_TEST_FAILED=False
 
@@ -26,7 +26,6 @@ ONLY_TEST_FAILED=False
 AGENT="simlingo"
 BENCHMARK="bench2drive"
 ROUTE_PATH="leaderboard/data/bench2drive_split"
-
 
 show_help() {
     echo "SimLingo Evaluation Runner"

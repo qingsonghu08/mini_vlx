@@ -1,12 +1,19 @@
 test.py
 viz
 database/
-pretrained/
+pretrained
 results/
 outputs/
 eval/
 eval_results/
-/models/
+# /models/
+models
+# 新增
+simlingo_eval/
+.o*
+max_num_jobs.txt
+auto_eval_simlingo_bsub copy.sh
+train copy.bsub
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

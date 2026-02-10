@@ -208,11 +208,11 @@ def generate_bsub_file_bench2drive(job, port, tm_port, queue_name, base_dir, com
 #BSUB -M 4000
 #BSUB -W 3:00
 #BSUB -gpu "num=1:aff=no"
-##BSUB -q batch_a100
-#BSUB -q batch_h200
+#BSUB -q batch_a100
+##BSUB -q batch_h200
 ##BSUB -U rsv_cr_h100
-#BSUB -U resv_cr_tfx_h200
-#BSUB -m rng-dl01-{compute_node}
+##BSUB -U resv_cr_tfx_h200
+##BSUB -m rng-dl01-{compute_node}
 
 echo JOB ID $LSB_JOBID
 
@@ -590,7 +590,7 @@ if __name__ == "__main__":
 
         used_ports = set()
         for job in job_queue:
-            if "job_id" in job and job["job_id"] in running_jobs:
+            if "job_id" in job and job["job_id"] in all_jobs:
                 used_ports.update(job["ports"])
 
         try:
@@ -620,8 +620,9 @@ if __name__ == "__main__":
             carla_tm_port_start = next(iter(carla_tm_ports.difference(used_ports)))
 
             if job["cfg"]["benchmark"].lower() == "bench2drive":
-                generate_bsub_file_bench2drive(job, carla_tm_port_start, carla_world_port_start, queue_name, base_dir, args.compute_node)
+                generate_bsub_file_bench2drive(job, carla_world_port_start, carla_tm_port_start, queue_name, base_dir, args.compute_node)
                 job["ports"] = {carla_world_port_start, carla_tm_port_start}
+                used_ports.update(job["ports"])
             else:
                 raise NotImplementedError(f"Benchmark {job['cfg']['benchmark']} not implemented.")
 
