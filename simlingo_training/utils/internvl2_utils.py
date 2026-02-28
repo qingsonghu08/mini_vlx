@@ -105,7 +105,7 @@ def get_custom_chat_template(conversations: List[Dict], tokenizer, encoder_varia
     IMG_CONTEXT_TOKEN='<IMG_CONTEXT>'
     IMG_TOKEN = '<image>'
 
-    cache_dir = f"{cache_root_dir}/{(encoder_variant.split('/')[1])}"
+    cache_dir = f"{cache_root_dir}/{(encoder_variant.split('/')[-1])}"
     # get absolute path from workspace dir not wokring dir
     cache_dir = to_absolute_path(cache_dir)
     model_path = f"{cache_dir}/conversation.py"

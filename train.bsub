@@ -4,71 +4,93 @@
 #BSUB -J "train_simlingo_class"                         # job name
 #BSUB -o train_simlingo_class.%J.stdout          # optional: Have output written to specific file
 #BSUB -e train_simlingo_class.%J.stdout          # optional: Have errors written to specific file
-#BSUB -q batch_h100                      # optional: use highend nodes w/ Volta GPUs (default: Geforce GPUs) e.g.rb_highend rb_basic rb_interactive
+#BSUB -q batch_a100                      # optional: use highend nodes w/ Volta GPUs (default: Geforce GPUs) e.g.rb_highend rb_basic rb_interactive
 ##BSUB -U rsv_cr_h100
 ## BSUB -U resv_cr_tfx_h200
-#BSUB -W 20:00                             # fill in desired wallclock time [hours,]minutes (hours are optional)
-#BSUB -n 2                               # min CPU cores, max CPU cores (max cores is optional)
-#BSUB -R "affinity[core(1):distribute=any]" 
-#BSUB -M 4000                             # fill in required amount of memory per CPU core(in Mbyte)
-# #BSUB -R "span[hosts=1]"                 # optional: run on single host (if using more than 1 CPU cores)
+#BSUB -W 1:00                             # fill in desired wallclock time [hours,]minutes (hours are optional)
+#BSUB -n 8                               # min CPU cores, max CPU cores (max cores is optional)
+#BSUB -M 10000                             # fill in required amount of memory per CPU core(in Mbyte)
+#BSUB -R "span[hosts=1]"                 # optional: run on single host (if using more than 1 CPU cores)
 # #BSUB -R "span[ptile=28]"                # optional: fill in to specify cores per node (max 28)
 # #BSUB -P myProject                       # optional: fill in cluster project
 ##BSUB -gpu "num=1:mig=2"                         # use 1 GPU (in explusive process mode)
-#BSUB -gpu "num=1"    
+#BSUB -gpu "num=1:aff=no"    
 ##BSUB -m rng-dl01-w091
 ## Job parameters ##
 
 hostname -i
 module load conda
-module load cuda/12.4
+# module load cuda/12.4
+module unload cuda
+module load cuda/12.1.1
+module load gcc/10.2.0
 conda activate /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/share_code/simlingo_env
-
+ 
 cd /home/uhq4sgh/code/mini_vlx
-
+export NCCL_NVLS_ENABLE=0 #应对NCCL 401 报错
 export PYTHONPATH="/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla/PythonAPI/carla":${PYTHONPATH}
 export WORK_DIR="/home/uhq4sgh/code/mini_vlx"
 export PYTHONPATH=$PYTHONPATH:${WORK_DIR}
-export WANDB_MODE=offline
+# export WANDB_MODE=offline
+export WANDB_MODE=disabled
 export MASTER_ADDR=localhost
 export NCCL_DEBUG=INFO
-
-# export NCCL_IB_DISABLE=1
-# export NCCL_P2P_DISABLE=0
-# export NCCL_SHM_DISABLE=0
-
-# Disable proxy to avoid connection timeouts
-# unset http_proxy
-# unset https_proxy
-# unset HTTP_PROXY
-# unset HTTPS_PROXY
-# unset no_proxy
-# unset NO_PROXY
-
-# Hugging Face offline mode - use local cache only
-export HF_HUB_OFFLINE=1
-export TRANSFORMERS_OFFLINE=1
-
+ 
 export OMP_NUM_THREADS=4 # Limits pytoerch to spawn at most num cpus cores thrads
 export OPENBLAS_NUM_THREADS=1  # Shuts off numpy multithreading, to avoid threads spawning other threads.
-# export CUDA_VISIBLE_DEVICES=0,1,2,3
-python simlingo_training/train.py experiment=simlingo_seed1 data_module.batch_size=4 gpus=1 name=simlingo_seed1 enable_wandb=false 
+# python simlingo_training/train.py experiment=simlingo_seed1 data_module.batch_size=2 gpus=2 name=simlingo_seed1_temp enable_wandb=false
+# /home/hru4sgh/.conda/envs/simlingo/bin/python simlingo_training/train.py experiment=simlingo_seed1 data_module.batch_size=4 gpus=4 name=temp
+# enable_wandb=false
+
+NUM_GPUS=2
+BS=16 # batch size
+NUM_WORKERS=16
+ 
+# Create logs directory if it doesn't exist
+mkdir -p logs
+pwd
+# Run training and save all output to log file
+python simlingo_training/train.py experiment=simlingo_seed1 data_module.batch_size=${BS} data_module.num_workers=${NUM_WORKERS} gpus=${NUM_GPUS} name=simlingo_seed1 2>&1 | tee logs/train_simlingo_seed1_$(date +%Y%m%d_%H%M%S).log
+
+
 
 
 
 # hostname -i
+# module load conda
 # module load cuda/12.4
-# conda activate simlingo
+# conda activate /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/share_code/simlingo_env
+# # conda activate /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/share_code/simlingo_b200_env
 
-# cd /home/hin4sgh/mini_vlx
+# cd /home/uhq4sgh/code/mini_vlx
 
 # export PYTHONPATH="/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla/PythonAPI/carla":${PYTHONPATH}
-# export WORK_DIR="/home/hin4sgh/mini_vlx"
+# export WORK_DIR="/home/uhq4sgh/code/mini_vlx"
 # export PYTHONPATH=$PYTHONPATH:${WORK_DIR}
 # export WANDB_MODE=offline
 # export MASTER_ADDR=localhost
 # export NCCL_DEBUG=INFO
 
-# export OMP_NUM_THREADS=4 # Limits pytoerch to spawn at most num cpus cores thrads
-# export OPENBLAS_NUM_THREADS=1  # Shuts off numpy multithreading, to avoid threads spawning other threads.
-# python simlingo_training/train_delta.py experiment=simlingo_seed1_delta data_module.batch_size=8 gpus=4 name=simlingo_seed1 enable_wandb=false
+# # Disable proxy to avoid connection timeouts
+# # unset http_proxy
+# # unset https_proxy
+# # unset HTTP_PROXY
+# # unset HTTPS_PROXY
+# # unset no_proxy
+# # unset NO_PROXY
+
+# # Hugging Face offline mode - use local cache only
+# export HF_HUB_OFFLINE=1
+# export TRANSFORMERS_OFFLINE=1
+
+# # Set training parameters
+# # export CUDA_VISIBLE_DEVICES=0,1
+# NUM_GPUS=2
+# BS=16 # batch size
+# NUM_WORKERS=16
+ 
+# # Create logs directory if it doesn't exist
+# mkdir -p logs
+# pwd
+# # Run training and save all output to log file
+# python simlingo_training/train.py experiment=simlingo_seed1 data_module.batch_size=${BS} data_module.num_workers=${NUM_WORKERS} gpus=${NUM_GPUS} name=simlingo_seed1 2>&1 | tee logs/train_simlingo_seed1_$(date +%Y%m%d_%H%M%S).log

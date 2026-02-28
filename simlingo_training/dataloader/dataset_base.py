@@ -28,9 +28,9 @@ from simlingo_training.utils.custom_types import DatasetOutput
 from simlingo_training.utils.projection import get_camera_intrinsics, project_points
 
 VIZ_DATA = False
-if Path("/data/datasets/driving/simlingo_data/BUCKET2DATA.pkl").exists():
+if Path("/home/uhq4sgh/code/mini_vlx/database/BUCKET2DATA_v2.pkl").exists():
     print("BUCKET2DATA.pkl exists, skip data filtering")
-    with open("/data/datasets/driving/simlingo_data/BUCKET2DATA.pkl", "rb") as f:
+    with open("/home/uhq4sgh/code/mini_vlx/database/BUCKET2DATA_v2.pkl", "rb") as f:
         BUCKET2DATA = pkl.load(f)
 else:
     BUCKET2DATA = None

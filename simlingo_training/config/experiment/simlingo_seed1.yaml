@@ -1,6 +1,6 @@
 # @package _global_
 defaults:
-  - /data_module: carla_bucket_v12_dreamer
+  - /data_module: carla_bucket_v12
   - /model/vision_model: vlm
   - /data_module/base_dataset: dataset
 
@@ -9,7 +9,6 @@ model:
   predict_route_as_wps: True
   speed_wps_mode: 2d
   language_model:
-    # variant: 'OpenGVLab/InternVL2-1B'
     variant: '/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained/InternVL2-1B'
     lora: True
     lora_alpha: 64

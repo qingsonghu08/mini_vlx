@@ -157,7 +157,7 @@ class DrivingAdaptor(nn.Module):
                 nn.Linear(mlp_dim, num_classes[2])  # reason_speed: 10类
             )
             
-            self.heads["classification"] = [self.cls_head_1, self.cls_head_2, self.cls_head_3]
+            self.heads["classification"] = nn.ModuleList([self.cls_head_1, self.cls_head_2, self.cls_head_3])
             self.queries['classification'] = self.query_embeds_cls
             self.sizes['classification'] = 3
             self.order.append('classification')
@@ -260,6 +260,21 @@ class DrivingAdaptor(nn.Module):
                 loss_cls_1 = F.cross_entropy(pred_cls_1, class_labels[:, 0], ignore_index=-1, reduction="none")
                 loss_cls_2 = F.cross_entropy(pred_cls_2, class_labels[:, 1], ignore_index=-1, reduction="none")
                 loss_cls_3 = F.cross_entropy(pred_cls_3, class_labels[:, 2], ignore_index=-1, reduction="none")
+                
+                # 计算平均loss值用于打印（若没有有效标签，显示为0并打印有效样本数）
+                valid_cnt_1 = int(valid_mask_1.sum().item())
+                valid_cnt_2 = int(valid_mask_2.sum().item())
+                valid_cnt_3 = int(valid_mask_3.sum().item())
+                avg_loss_cls_1 = (loss_cls_1 * valid_mask_1).sum() / valid_mask_1.sum().clamp(min=1)
+                avg_loss_cls_2 = (loss_cls_2 * valid_mask_2).sum() / valid_mask_2.sum().clamp(min=1)
+                avg_loss_cls_3 = (loss_cls_3 * valid_mask_3).sum() / valid_mask_3.sum().clamp(min=1)
+
+                # 打印分类loss值与有效标签数，便于排查 loss 全 0（通常是有效标签数为 0）
+                print(
+                    f"[Classification Loss] action_route: {avg_loss_cls_1:.4f} (valid={valid_cnt_1}), "
+                    f"action_speed: {avg_loss_cls_2:.4f} (valid={valid_cnt_2}), "
+                    f"reason_speed: {avg_loss_cls_3:.4f} (valid={valid_cnt_3})"
+                )
                 
                 loss_dict["cls_action_route_loss"] = (loss_cls_1, valid_mask_1.long())
                 loss_dict["cls_action_speed_loss"] = (loss_cls_2, valid_mask_2.long())

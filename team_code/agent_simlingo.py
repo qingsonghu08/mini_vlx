@@ -156,8 +156,6 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
         # print(cfg.model.vision_model.variant, '====cfg.model.vision_model.variant path3 ====')
         processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
 
-        # variant = "/home/uhq4sgh/code/mini_vlx/pretrained/InternVL2-1B"
-        # processor = AutoProcessor.from_pretrained(variant, trust_remote_code=True)
         if 'tokenizer' in processor.__dict__:
                 self.tokenizer = processor.tokenizer
         else:
@@ -600,27 +598,6 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
             # print(model_path, '==model_path2==')
             from huggingface_hub import snapshot_download
             snapshot_download(repo_id=self.cfg.model.vision_model.variant, local_dir=cache_dir)
-
-        # # 1. 获取模型标识或路径
-        # variant = self.cfg.model.vision_model.variant
-
-        # # 2. 判断是本地路径还是远程 Repo ID
-        # if os.path.isdir(variant):
-        #     # 如果 variant 本身就是一个存在的目录，直接使用它作为 cache_dir
-        #     cache_dir = os.path.abspath(variant)
-        #     model_path = os.path.join(cache_dir, "conversation.py")
-        #     print(f"Using local model directory: {cache_dir}")
-        # else:
-        #     # 如果是 "OpenGVLab/InternVL2-1B" 这种格式，保留原有的逻辑
-        #     model_name = variant.split('/')[-1] # 使用 -1 兼容性更好
-        #     cache_dir = to_absolute_path(f"pretrained/{model_name}")
-            
-        #     # 只有当本地没有文件时，才尝试下载
-        #     model_path = os.path.join(cache_dir, "conversation.py")
-        #     if not os.path.exists(model_path):
-        #         print(f"Model not found at {cache_dir}, attempting to download...")
-        #         from huggingface_hub import snapshot_download
-        #         snapshot_download(repo_id=variant, local_dir=cache_dir)
                 
         #import from file from model_path
         spec = importlib.util.spec_from_file_location('get_conv_template', model_path)

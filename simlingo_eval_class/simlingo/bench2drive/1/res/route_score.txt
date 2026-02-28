@@ -1,0 +1,216 @@
+000	RouteScenario_1711_rep0	ParkingCutIn_1	100.0	Completed
+001	RouteScenario_1773_rep0	ParkedObstacle_1	100.0	Completed
+002	RouteScenario_1790_rep0	HazardAtSideLane_1	100.0	Completed
+003	RouteScenario_1792_rep0	HazardAtSideLane_1	100.0	Completed
+004	RouteScenario_1825_rep0	ConstructionObstacleTwoWays_1	100.0	Completed
+005	RouteScenario_1833_rep0	ConstructionObstacleTwoWays_1	100.0	Completed
+006	RouteScenario_1852_rep0	AccidentTwoWays_1	100.0	Completed
+007	RouteScenario_1956_rep0	ParkingExit_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.dodge.charger_police_2020 and id=3698 at (x=-395.945, y=3523.738, z=365.762) at time=1.300s [CARLA Frame: 4923, Agent Step: 25]']
+008	RouteScenario_2050_rep0	SignalizedJunctionRightTurn_1	100.0	Completed
+009	RouteScenario_2082_rep0	OppositeVehicleRunningRedLight_1	100.0	Completed
+010	RouteScenario_2084_rep0	NonSignalizedJunctionLeftTurn_1	100.0	Completed
+011	RouteScenario_2086_rep0	NonSignalizedJunctionLeftTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.audi.tt and id=3708 at (x=496.052, y=5838.724, z=365.218) at time=7.600s [CARLA Frame: 6397, Agent Step: 151]']
+012	RouteScenario_2091_rep0	NonSignalizedJunctionLeftTurn_1	12.96	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3712 at (x=2772.371, y=1606.196, z=343.587) at time=8.300s [CARLA Frame: 5079, Agent Step: 165]', 'Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3712 at (x=2768.398, y=1599.209, z=343.716) at time=13.550s [CARLA Frame: 5184, Agent Step: 270]', 'Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3712 at (x=2763.438, y=1597.586, z=343.942) at time=19.600s [CARLA Frame: 5305, Agent Step: 391]', 'Agent collided against object with type=vehicle.lincoln.mkz_2017 and id=3715 at (x=2753.898, y=1597.411, z=344.231) at time=20.800s [CARLA Frame: 5329, Agent Step: 415]']
+013	RouteScenario_2115_rep0	NonSignalizedJunctionRightTurn_1	100.0	Completed
+014	RouteScenario_2127_rep0	OppositeVehicleTakingPriority_1	100.0	Completed
+015	RouteScenario_2129_rep0	OppositeVehicleTakingPriority_1	100.0	Completed
+016	RouteScenario_2143_rep0	OppositeVehicleTakingPriority_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.carlamotors.firetruck and id=3696 at (x=236.764, y=5915.762, z=361.199) at time=51.500s [CARLA Frame: 6451, Agent Step: 1029]']
+017	RouteScenario_2144_rep0	VehicleTurningRoute_1	100.0	Completed
+018	RouteScenario_2164_rep0	VehicleTurningRoutePedestrian_1	100.0	Completed
+019	RouteScenario_2201_rep0	EnterActorFlow_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.chevrolet.impala and id=3934 at (x=915.078, y=3690.37, z=370.773) at time=47.800s [CARLA Frame: 5162, Agent Step: 955]']
+020	RouteScenario_2204_rep0	BlockedIntersection_1	65.0	Completed	collisions_layout	['Agent collided against object with type=static.fence and id=0 at (x=2773.626, y=1751.507, z=345.893) at time=1.350s [CARLA Frame: 5307, Agent Step: 26]']
+021	RouteScenario_2215_rep0	BlockedIntersection_1	51.19	Failed - Agent deviated from the route
+022	RouteScenario_2273_rep0	MergerIntoSlowTraffic_1	100.0	Completed
+023	RouteScenario_2283_rep0	MergerIntoSlowTraffic_1	100.0	Completed
+024	RouteScenario_2286_rep0	HighwayCutIn_1	100.0	Completed
+025	RouteScenario_2373_rep0	VanillaSignalizedTurnEncounterRedLight_1	100.0	Completed
+026	RouteScenario_2390_rep0	VanillaNonSignalizedTurn_1	100.0	Completed
+027	RouteScenario_2397_rep0	VanillaNonSignalizedTurn_1	89.35934	Completed	outside_route_lanes	['Agent went outside its route lanes for about 6.346 meters (10.64% of the completed route)']
+028	RouteScenario_2403_rep0	VanillaNonSignalizedTurn_1	100.0	Completed
+029	RouteScenario_2416_rep0	VanillaNonSignalizedTurnEncounterStopsign_1	100.0	Completed
+030	RouteScenario_2509_rep0	ConstructionObstacle_1	100.0	Completed
+031	RouteScenario_2513_rep0	ConstructionObstacle_1	100.0	Completed
+032	RouteScenario_2534_rep0	Accident_1	36.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.chevrolet.impala and id=3704 at (x=1967.201, y=3083.975, z=357.28) at time=9.400s [CARLA Frame: 4580, Agent Step: 187]', 'Agent collided against object with type=vehicle.dodge.charger_2020 and id=3708 at (x=1934.454, y=3081.539, z=357.591) at time=12.400s [CARLA Frame: 4640, Agent Step: 247]']
+033	RouteScenario_2539_rep0	Accident_1	100.0	Completed
+034	RouteScenario_2554_rep0	ParkedObstacle_1	100.0	Completed
+035	RouteScenario_2606_rep0	ConstructionObstacleTwoWays_1	100.0	Completed
+036	RouteScenario_2643_rep0	AccidentTwoWays_1	100.0	Completed
+037	RouteScenario_2664_rep0	ParkedObstacleTwoWays_1	100.0	Completed
+038	RouteScenario_2668_rep0	ParkedObstacleTwoWays_1	100.0	Completed
+039	RouteScenario_2709_rep0	StaticCutIn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.ford.crown and id=3698 at (x=-1637.138, y=6473.022, z=372.483) at time=49.700s [CARLA Frame: 5860, Agent Step: 993]']
+040	RouteScenario_2715_rep0	StaticCutIn_1	100.0	Completed
+041	RouteScenario_2790_rep0	InvadingTurn_1	100.0	Completed
+042	RouteScenario_2802_rep0	InvadingTurn_1	100.0	Completed
+043	RouteScenario_2844_rep0	OppositeVehicleRunningRedLight_1	100.0	Completed
+044	RouteScenario_2847_rep0	OppositeVehicleRunningRedLight_1	100.0	Completed
+045	RouteScenario_2881_rep0	NonSignalizedJunctionLeftTurn_1	100.0	Completed
+046	RouteScenario_2903_rep0	NonSignalizedJunctionRightTurn_1	100.0	Completed
+047	RouteScenario_2913_rep0	OppositeVehicleTakingPriority_1	100.0	Completed
+048	RouteScenario_2943_rep0	VehicleTurningRoute_1	100.0	Completed
+049	RouteScenario_2989_rep0	BlockedIntersection_1	100.0	Completed
+050	RouteScenario_3048_rep0	MergerIntoSlowTraffic_1	62.696676	Completed	collisions_layout	['Agent collided against object with type=static.guardrail and id=0 at (x=901.83, y=3106.009, z=363.023) at time=9.750s [CARLA Frame: 5346, Agent Step: 194]']
+051	RouteScenario_3072_rep0	HighwayCutIn_1	100.0	Completed
+052	RouteScenario_3074_rep0	HighwayCutIn_1	100.0	Completed
+053	RouteScenario_3080_rep0	HighwayCutIn_1	100.0	Completed
+054	RouteScenario_3086_rep0	CrossingBicycleFlow_1	100.0	Completed
+055	RouteScenario_3090_rep0	CrossingBicycleFlow_1	54.89	Failed - Agent deviated from the route
+056	RouteScenario_3093_rep0	CrossingBicycleFlow_1	100.0	Completed
+057	RouteScenario_3099_rep0	CrossingBicycleFlow_1	48.93	Failed - Agent deviated from the route
+058	RouteScenario_3100_rep0	CrossingBicycleFlow_1	100.0	Completed
+059	RouteScenario_3144_rep0	VanillaSignalizedTurnEncounterRedLight_1	70.0	Completed	red_light	['Agent ran a red light 1473 at (x=1638.825, y=4406.786, z=364.036)']
+060	RouteScenario_3178_rep0	VanillaNonSignalizedTurn_1	100.0	Completed
+061	RouteScenario_3184_rep0	VanillaNonSignalizedTurnEncounterStopsign_1	100.0	Completed
+062	RouteScenario_3189_rep0	VanillaNonSignalizedTurnEncounterStopsign_1	100.0	Completed
+063	RouteScenario_3248_rep0	ParkingCrossingPedestrian_1	100.0	Completed
+064	RouteScenario_3255_rep0	ParkingCrossingPedestrian_1	100.0	Completed
+065	RouteScenario_3307_rep0	Accident_1	100.0	Completed
+066	RouteScenario_3364_rep0	YieldToEmergencyVehicle_1	70.0	Completed	yield_emergency_vehicle_infractions	['Agent failed to yield to an emergency vehicle']
+067	RouteScenario_3373_rep0	YieldToEmergencyVehicle_1	70.0	Completed	yield_emergency_vehicle_infractions	['Agent failed to yield to an emergency vehicle']
+068	RouteScenario_3378_rep0	YieldToEmergencyVehicle_1	70.0	Completed	yield_emergency_vehicle_infractions	['Agent failed to yield to an emergency vehicle']
+069	RouteScenario_3380_rep0	YieldToEmergencyVehicle_1	15.12	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.dodge.charger_2020 and id=4713 at (x=1265.77, y=2212.53, z=151.875) at time=9.400s [CARLA Frame: 5639, Agent Step: 187]', 'Agent collided against object with type=vehicle.ford.ambulance and id=4708 at (x=1266.545, y=2218.495, z=151.978) at time=9.950s [CARLA Frame: 5650, Agent Step: 198]', 'Agent collided against object with type=vehicle.dodge.charger_2020 and id=4713 at (x=1266.699, y=2223.93, z=152.076) at time=10.400s [CARLA Frame: 5659, Agent Step: 207]']
+070	RouteScenario_3410_rep0	AccidentTwoWays_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.dodge.charger_2020 and id=4883 at (x=4304.78, y=576.549, z=175.668) at time=50.500s [CARLA Frame: 6286, Agent Step: 1009]']
+071	RouteScenario_3436_rep0	HazardAtSideLaneTwoWays_1	100.0	Completed
+072	RouteScenario_3457_rep0	ParkedObstacleTwoWays_1	100.0	Completed
+073	RouteScenario_3464_rep0	VehicleOpensDoorTwoWays_1	100.0	Completed
+074	RouteScenario_3472_rep0	VehicleOpensDoorTwoWays_1	100.0	Completed
+075	RouteScenario_3476_rep0	VehicleOpensDoorTwoWays_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.dodge.charger_2020 and id=4713 at (x=1257.07, y=1856.382, z=148.566) at time=7.600s [CARLA Frame: 5247, Agent Step: 151]']
+076	RouteScenario_3482_rep0	VehicleOpensDoorTwoWays_1	100.0	Completed
+077	RouteScenario_3514_rep0	ParkingExit_1	100.0	Completed
+078	RouteScenario_3520_rep0	ParkingExit_1	100.0	Completed
+079	RouteScenario_3540_rep0	HardBreakRoute_1	100.0	Completed
+080	RouteScenario_3561_rep0	ControlLoss_1	100.0	Completed
+081	RouteScenario_3564_rep0	InvadingTurn_1	100.0	Completed
+082	RouteScenario_3572_rep0	InvadingTurn_1	100.0	Completed
+083	RouteScenario_3575_rep0	InvadingTurn_1	100.0	Completed
+084	RouteScenario_3666_rep0	NonSignalizedJunctionRightTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.lincoln.mkz_2017 and id=4726 at (x=-2587.863, y=-79.43, z=173.291) at time=8.400s [CARLA Frame: 6060, Agent Step: 167]']
+085	RouteScenario_3670_rep0	NonSignalizedJunctionRightTurn_1	100.0	Completed
+086	RouteScenario_3676_rep0	NonSignalizedJunctionRightTurn_1	52.85	Failed - Agent deviated from the route
+087	RouteScenario_3697_rep0	OppositeVehicleTakingPriority_1	100.0	Completed
+088	RouteScenario_3708_rep0	VehicleTurningRoute_1	100.0	Completed
+089	RouteScenario_3712_rep0	VehicleTurningRoute_1	36.33	Failed - Agent got blocked
+090	RouteScenario_3717_rep0	VehicleTurningRoute_1	100.0	Completed
+091	RouteScenario_3731_rep0	VehicleTurningRoutePedestrian_1	100.0	Completed
+092	RouteScenario_3737_rep0	VehicleTurningRoutePedestrian_1	54.28	Failed - Agent deviated from the route
+093	RouteScenario_3749_rep0	EnterActorFlow_1	55.23	Failed - Agent deviated from the route
+094	RouteScenario_3785_rep0	MergerIntoSlowTraffic_1	91.32284	Completed	outside_route_lanes	['Agent went outside its route lanes for about 19.327 meters (8.68% of the completed route)']
+095	RouteScenario_3800_rep0	MergerIntoSlowTraffic_1	97.079101	Completed	outside_route_lanes	['Agent went outside its route lanes for about 5.058 meters (2.92% of the completed route)']
+096	RouteScenario_3813_rep0	HighwayCutIn_1	100.0	Completed
+097	RouteScenario_3865_rep0	VanillaSignalizedTurnEncounterRedLight_1	70.0	Completed	red_light	['Agent ran a red light 1448 at (x=-3245.442, y=4722.859, z=176.347)']
+098	RouteScenario_3869_rep0	VanillaSignalizedTurnEncounterRedLight_1	100.0	Completed
+099	RouteScenario_3876_rep0	VanillaSignalizedTurnEncounterRedLight_1	100.0	Completed
+100	RouteScenario_3890_rep0	VanillaNonSignalizedTurn_1	100.0	Completed
+101	RouteScenario_3904_rep0	VanillaNonSignalizedTurnEncounterStopsign_1	100.0	Completed
+102	RouteScenario_3905_rep0	VanillaNonSignalizedTurnEncounterStopsign_1	100.0	Completed
+103	RouteScenario_3936_rep0	SignalizedJunctionLeftTurn_1	100.0	Completed
+104	RouteScenario_4183_rep0	SignalizedJunctionLeftTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3932 at (x=1324.287, y=3873.229, z=363.304) at time=8.550s [CARLA Frame: 6276, Agent Step: 170]']
+105	RouteScenario_4468_rep0	SignalizedJunctionLeftTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.lincoln.mkz_2020 and id=3764 at (x=3627.607, y=5078.157, z=367.856) at time=9.350s [CARLA Frame: 5755, Agent Step: 186]']
+106	RouteScenario_4669_rep0	SignalizedJunctionLeftTurn_1	100.0	Completed
+107	RouteScenario_4683_rep0	SignalizedJunctionLeftTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3861 at (x=2204.298, y=4872.234, z=365.32) at time=9.350s [CARLA Frame: 6048, Agent Step: 186]']
+108	RouteScenario_4937_rep0	SignalizedJunctionRightTurn_1	100.0	Completed
+109	RouteScenario_10857_rep0	VehicleTurningRoutePedestrian_1	100.0	Completed
+110	RouteScenario_11381_rep0	VehicleTurningRoutePedestrian_1	18.504	Failed - Agent deviated from the route
+111	RouteScenario_11715_rep0	EnterActorFlow_1	43.79	Failed - Agent deviated from the route
+112	RouteScenario_11755_rep0	EnterActorFlow_1	46.92	Failed - Agent deviated from the route
+113	RouteScenario_14194_rep0	PedestrianCrossing_1	100.0	Completed
+114	RouteScenario_14842_rep0	VanillaSignalizedTurnEncounterGreenLight_1	100.0	Completed
+115	RouteScenario_14862_rep0	VanillaSignalizedTurnEncounterGreenLight_1	100.0	Completed
+116	RouteScenario_14909_rep0	VanillaSignalizedTurnEncounterGreenLight_1	100.0	Completed
+117	RouteScenario_17563_rep0	SequentialLaneChange_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.nissan.patrol_2021 and id=3705 at (x=3785.947, y=5925.312, z=367.171) at time=10.650s [CARLA Frame: 6648, Agent Step: 212]']
+118	RouteScenario_17569_rep0	SequentialLaneChange_1	100.0	Completed
+119	RouteScenario_17598_rep0	SequentialLaneChange_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.lincoln.mkz_2020 and id=3713 at (x=-1197.802, y=3104.959, z=351.222) at time=13.000s [CARLA Frame: 5502, Agent Step: 259]']
+120	RouteScenario_17635_rep0	SequentialLaneChange_1	100.0	Completed
+121	RouteScenario_17655_rep0	SequentialLaneChange_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.nissan.patrol_2021 and id=3705 at (x=-495.542, y=6491.708, z=357.89) at time=10.050s [CARLA Frame: 5642, Agent Step: 200]']
+122	RouteScenario_17752_rep0	DynamicObjectCrossing_1	100.0	Completed
+123	RouteScenario_18252_rep0	ParkingCrossingPedestrian_1	100.0	Completed
+124	RouteScenario_18305_rep0	ParkingCutIn_1	100.0	Completed
+125	RouteScenario_18311_rep0	ParkingCutIn_1	100.0	Completed
+126	RouteScenario_18356_rep0	ParkingCutIn_1	100.0	Completed
+127	RouteScenario_20920_rep0	ConstructionObstacleTwoWays_1	100.0	Completed
+128	RouteScenario_23658_rep0	HighwayExit_1	79.77	Failed - Agent deviated from the route
+129	RouteScenario_23659_rep0	HighwayExit_1	77.88	Failed - Agent deviated from the route
+131	RouteScenario_23687_rep0	HighwayExit_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.lincoln.mkz_2020 and id=3711 at (x=-2496.047, y=4219.53, z=364.74) at time=5.250s [CARLA Frame: 6103, Agent Step: 104]']
+132	RouteScenario_23695_rep0	InterurbanAdvancedActorFlow_1	100.0	Completed
+133	RouteScenario_23700_rep0	InterurbanAdvancedActorFlow_1	100.0	Completed
+134	RouteScenario_23708_rep0	InterurbanAdvancedActorFlow_1	100.0	Completed
+135	RouteScenario_23771_rep0	MergerIntoSlowTrafficV2_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.audi.tt and id=3716 at (x=1131.306, y=3102.633, z=365.107) at time=10.150s [CARLA Frame: 5446, Agent Step: 202]']
+136	RouteScenario_23901_rep0	InterurbanActorFlow_1	52.620853	Failed - Agent got blocked
+137	RouteScenario_23910_rep0	InterurbanActorFlow_1	41.997968	Failed - Agent got blocked
+138	RouteScenario_23918_rep0	InterurbanActorFlow_1	46.747859	Failed - Agent got blocked
+139	RouteScenario_23930_rep0	InterurbanActorFlow_1	45.959372	Failed - Agent got blocked
+140	RouteScenario_24041_rep0	HighwayExit_1	47.358	Failed - Agent got blocked
+141	RouteScenario_24071_rep0	InterurbanAdvancedActorFlow_1	100.0	Completed
+142	RouteScenario_24078_rep0	InterurbanAdvancedActorFlow_1	100.0	Completed
+143	RouteScenario_24092_rep0	MergerIntoSlowTrafficV2_1	100.0	Completed
+144	RouteScenario_24098_rep0	InterurbanActorFlow_1	97.898172	Completed	outside_route_lanes	['Agent went outside its route lanes for about 2.066 meters (2.1% of the completed route)']
+145	RouteScenario_24206_rep0	ParkingCrossingPedestrian_1	100.0	Completed
+146	RouteScenario_24211_rep0	DynamicObjectCrossing_1	100.0	Completed
+147	RouteScenario_24224_rep0	DynamicObjectCrossing_1	100.0	Completed
+148	RouteScenario_24240_rep0	Accident_1	100.0	Completed
+149	RouteScenario_24252_rep0	DynamicObjectCrossing_1	100.0	Completed
+150	RouteScenario_24258_rep0	HazardAtSideLaneTwoWays_1	100.0	Completed
+151	RouteScenario_24294_rep0	ParkingCrossingPedestrian_1	100.0	Completed
+152	RouteScenario_24330_rep0	HardBreakRoute_1	100.0	Completed
+153	RouteScenario_24333_rep0	DynamicObjectCrossing_1	100.0	Completed
+154	RouteScenario_24340_rep0	ControlLoss_1	100.0	Completed
+155	RouteScenario_24367_rep0	ConstructionObstacle_1	100.0	Completed
+156	RouteScenario_24757_rep0	ParkedObstacle_1	100.0	Completed
+157	RouteScenario_24759_rep0	ParkingCutIn_1	100.0	Completed
+158	RouteScenario_24781_rep0	HardBreakRoute_1	100.0	Completed
+159	RouteScenario_24784_rep0	ControlLoss_1	100.0	Completed
+160	RouteScenario_24785_rep0	ConstructionObstacle_1	100.0	Completed
+161	RouteScenario_24795_rep0	ConstructionObstacle_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=168 at (x=-335.946, y=429.733, z=0.0) at time=14.650s [CARLA Frame: 5909, Agent Step: 292]']
+162	RouteScenario_24816_rep0	Accident_1	100.0	Completed
+163	RouteScenario_24841_rep0	ControlLoss_1	100.0	Completed
+164	RouteScenario_25300_rep0	HazardAtSideLane_1	100.0	Completed
+165	RouteScenario_25318_rep0	ParkedObstacle_1	100.0	Completed
+166	RouteScenario_25358_rep0	StaticCutIn_1	100.0	Completed
+167	RouteScenario_25378_rep0	YieldToEmergencyVehicle_1	70.0	Completed	yield_emergency_vehicle_infractions	['Agent failed to yield to an emergency vehicle']
+168	RouteScenario_25381_rep0	HazardAtSideLane_1	100.0	Completed
+169	RouteScenario_25383_rep0	ParkedObstacle_1	36.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.audi.tt and id=229 at (x=1046.479, y=634.321, z=120.54) at time=5.400s [CARLA Frame: 5565, Agent Step: 107]', 'Agent collided against object with type=vehicle.audi.tt and id=229 at (x=1057.024, y=595.687, z=120.811) at time=10.400s [CARLA Frame: 5665, Agent Step: 207]']
+170	RouteScenario_25424_rep0	ConstructionObstacleTwoWays_1	100.0	Completed
+171	RouteScenario_25439_rep0	HazardAtSideLane_1	36.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=229 at (x=1033.44, y=515.429, z=121.404) at time=7.450s [CARLA Frame: 5969, Agent Step: 148]', 'Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=243 at (x=1051.826, y=552.918, z=121.102) at time=24.300s [CARLA Frame: 6306, Agent Step: 485]']
+172	RouteScenario_25845_rep0	AccidentTwoWays_1	100.0	Completed
+173	RouteScenario_25854_rep0	HazardAtSideLaneTwoWays_1	100.0	Completed
+175	RouteScenario_25863_rep0	PedestrianCrossing_1	100.0	Completed
+176	RouteScenario_25865_rep0	ParkedObstacleTwoWays_1	100.0	Completed
+177	RouteScenario_25896_rep0	ParkedObstacleTwoWays_1	100.0	Completed
+178	RouteScenario_25928_rep0	VehicleOpensDoorTwoWays_1	100.0	Completed
+179	RouteScenario_25951_rep0	HazardAtSideLaneTwoWays_1	100.0	Completed
+180	RouteScenario_25955_rep0	HazardAtSideLaneTwoWays_1	100.0	Completed
+181	RouteScenario_25968_rep0	VanillaSignalizedTurnEncounterGreenLight_1	85.927845	Completed	outside_route_lanes	['Agent went outside its route lanes for about 7.245 meters (14.07% of the completed route)']
+182	RouteScenario_25975_rep0	VanillaSignalizedTurnEncounterGreenLight_1	100.0	Completed
+184	RouteScenario_26394_rep0	MergerIntoSlowTrafficV2_1	27.66	Failed - Agent deviated from the route
+185	RouteScenario_26396_rep0	StaticCutIn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mercedes.coupe_2020 and id=141 at (x=141.866, y=193.212, z=-0.003) at time=8.250s [CARLA Frame: 5949, Agent Step: 164]']
+186	RouteScenario_26401_rep0	MergerIntoSlowTrafficV2_1	100.0	Completed
+187	RouteScenario_26405_rep0	StaticCutIn_1	100.0	Completed
+188	RouteScenario_26406_rep0	HardBreakRoute_1	100.0	Completed
+189	RouteScenario_26408_rep0	MergerIntoSlowTrafficV2_1	9.8244	Failed - Agent deviated from the route
+190	RouteScenario_26418_rep0	ControlLoss_1	100.0	Completed
+192	RouteScenario_26456_rep0	HardBreakRoute_1	100.0	Completed
+193	RouteScenario_26458_rep0	T_Junction_1	100.0	Completed
+194	RouteScenario_26944_rep0	OppositeVehicleRunningRedLight_1	80.0	Completed	stop_infraction	['Agent ran a stop with id=40 at (x=189.933, y=-169.668, z=0.196)']
+195	RouteScenario_26950_rep0	OppositeVehicleRunningRedLight_1	100.0	Completed
+196	RouteScenario_26956_rep0	SignalizedJunctionRightTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.dodge.charger_2020 and id=180 at (x=16.454, y=-4.803, z=-0.007) at time=12.800s [CARLA Frame: 5551, Agent Step: 255]']
+197	RouteScenario_26966_rep0	SignalizedJunctionRightTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.ford.mustang and id=171 at (x=-115.073, y=97.358, z=-0.002) at time=9.850s [CARLA Frame: 6147, Agent Step: 196]']
+198	RouteScenario_26990_rep0	NonSignalizedJunctionLeftTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=160 at (x=84.13, y=-129.239, z=8.015) at time=46.550s [CARLA Frame: 6308, Agent Step: 930]']
+199	RouteScenario_27018_rep0	SignalizedJunctionRightTurn_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mercedes.coupe_2020 and id=260 at (x=694.664, y=732.368, z=117.994) at time=10.700s [CARLA Frame: 5206, Agent Step: 213]']
+200	RouteScenario_27494_rep0	BlockedIntersection_1	100.0	Completed
+201	RouteScenario_27506_rep0	EnterActorFlow_1	100.0	Completed
+202	RouteScenario_27515_rep0	PedestrianCrossing_1	100.0	Completed
+203	RouteScenario_27529_rep0	PedestrianCrossing_1	100.0	Completed
+204	RouteScenario_27532_rep0	BlockedIntersection_1	100.0	Completed
+205	RouteScenario_27582_rep0	PedestrianCrossing_1	100.0	Completed
+206	RouteScenario_28035_rep0	T_Junction_1	70.0	Completed	red_light	['Agent ran a red light 34 at (x=106.12, y=324.08, z=0.103)']
+207	RouteScenario_28048_rep0	T_Junction_1	100.0	Completed
+208	RouteScenario_28087_rep0	NonSignalizedJunctionLeftTurnEnterFlow_1	100.0	Completed
+209	RouteScenario_28093_rep0	NonSignalizedJunctionLeftTurnEnterFlow_1	100.0	Completed
+210	RouteScenario_28099_rep0	SignalizedJunctionLeftTurnEnterFlow_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.nissan.patrol_2021 and id=165 at (x=197.32, y=-308.456, z=0.024) at time=10.600s [CARLA Frame: 5684, Agent Step: 211]']
+211	RouteScenario_28111_rep0	T_Junction_1	100.0	Completed
+212	RouteScenario_28154_rep0	T_Junction_1	100.0	Completed
+213	RouteScenario_28198_rep0	SignalizedJunctionLeftTurnEnterFlow_1	100.0	Completed
+214	RouteScenario_28210_rep0	NonSignalizedJunctionLeftTurnEnterFlow_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3712 at (x=2393.44, y=2410.661, z=366.553) at time=9.550s [CARLA Frame: 6137, Agent Step: 190]']
+215	RouteScenario_28219_rep0	NonSignalizedJunctionLeftTurnEnterFlow_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3712 at (x=2768.478, y=1831.707, z=347.455) at time=10.550s [CARLA Frame: 5935, Agent Step: 210]']
+216	RouteScenario_28229_rep0	NonSignalizedJunctionLeftTurnEnterFlow_1	42.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.ford.mustang and id=3710 at (x=2385.449, y=-94.824, z=335.871) at time=7.650s [CARLA Frame: 6662, Agent Step: 152]']
+217	RouteScenario_28241_rep0	SignalizedJunctionLeftTurnEnterFlow_1	60.0	Completed	collisions_vehicle	['Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=3914 at (x=2758.714, y=4699.854, z=365.261) at time=9.850s [CARLA Frame: 5894, Agent Step: 196]']
+218	RouteScenario_28243_rep0	SignalizedJunctionLeftTurnEnterFlow_1	100.0	Completed
+219	RouteScenario_28330_rep0	SignalizedJunctionLeftTurnEnterFlow_1	100.0	Completed

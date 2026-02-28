@@ -1,0 +1,147 @@
+{
+    "_checkpoint": {
+        "global_record": {
+            "index": -1,
+            "route_id": -1,
+            "status": "Failed",
+            "infractions": {
+                "collisions_layout": 0.0,
+                "collisions_pedestrian": 0.0,
+                "collisions_vehicle": 7.85,
+                "red_light": 0.0,
+                "stop_infraction": 0.0,
+                "outside_route_lanes": 0.0,
+                "min_speed_infractions": 117.744,
+                "yield_emergency_vehicle_infractions": 0.0,
+                "scenario_timeouts": 0.0,
+                "route_dev": 0.0,
+                "vehicle_blocked": 7.85,
+                "route_timeout": 0.0
+            },
+            "scores_mean": {
+                "score_composed": 47.358,
+                "score_route": 78.93,
+                "score_penalty": 0.6
+            },
+            "scores_std_dev": {
+                "score_composed": 0,
+                "score_route": 0,
+                "score_penalty": 0
+            },
+            "meta": {
+                "total_length": 161.403,
+                "duration_game": 80.6,
+                "duration_system": 7847.739,
+                "exceptions": [
+                    [
+                        "RouteScenario_24041_rep0",
+                        0,
+                        "Failed - Agent got blocked"
+                    ]
+                ]
+            }
+        },
+        "progress": [
+            1,
+            1
+        ],
+        "records": [
+            {
+                "index": 0,
+                "route_id": "RouteScenario_24041_rep0",
+                "scenario_name": "HighwayExit_1",
+                "weather_id": "20",
+                "save_name": "RouteScenario_24041_rep0_Town13_HighwayExit_1_20_02_12_00_13_57",
+                "status": "Failed - Agent got blocked",
+                "num_infractions": 17,
+                "infractions": {
+                    "collisions_layout": [],
+                    "collisions_pedestrian": [],
+                    "collisions_vehicle": [
+                        "Agent collided against object with type=vehicle.mini.cooper_s_2021 and id=4728 at (x=-2572.921, y=5904.773, z=157.199) at time=18.500s [CARLA Frame: 5420, Agent Step: 369]"
+                    ],
+                    "red_light": [],
+                    "stop_infraction": [],
+                    "outside_route_lanes": [],
+                    "min_speed_infractions": [
+                        "Average speed is 180.39% of the surrounding traffic's one",
+                        "Average speed is 118.51% of the surrounding traffic's one",
+                        "Average speed is 167.55% of the surrounding traffic's one",
+                        "Average speed is 190.23% of the surrounding traffic's one",
+                        "Average speed is 139.35% of the surrounding traffic's one",
+                        "Average speed is 145.58% of the surrounding traffic's one",
+                        "Average speed is 159.0% of the surrounding traffic's one",
+                        "Average speed is 169.01% of the surrounding traffic's one",
+                        "Average speed is 153.4% of the surrounding traffic's one",
+                        "Average speed is 228.55% of the surrounding traffic's one",
+                        "Average speed is 233.96% of the surrounding traffic's one",
+                        "Average speed is 233.37% of the surrounding traffic's one",
+                        "Average speed is 203.25% of the surrounding traffic's one",
+                        "Average speed is 187.14% of the surrounding traffic's one",
+                        "Average speed is 104.79% of the surrounding traffic's one"
+                    ],
+                    "yield_emergency_vehicle_infractions": [],
+                    "scenario_timeouts": [],
+                    "route_dev": [],
+                    "vehicle_blocked": [
+                        "Agent got blocked at (x=-2575.233, y=5908.119, z=157.222)"
+                    ],
+                    "route_timeout": []
+                },
+                "scores": {
+                    "score_route": 78.93,
+                    "score_penalty": 0.6,
+                    "score_composed": 47.358
+                },
+                "meta": {
+                    "route_length": 161.403,
+                    "duration_game": 80.6,
+                    "duration_system": 7847.739
+                },
+                "town_name": "Town13"
+            }
+        ]
+    },
+    "entry_status": "Finished",
+    "eligible": true,
+    "sensors": [
+        "carla_camera",
+        "carla_imu",
+        "carla_gnss",
+        "carla_speedometer"
+    ],
+    "values": [
+        "47.358",
+        "78.93",
+        "0.6",
+        "0.0",
+        "7.85",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "0.0",
+        "7.85",
+        "0.0",
+        "0.0",
+        "117.744"
+    ],
+    "labels": [
+        "Avg. driving score",
+        "Avg. route completion",
+        "Avg. infraction penalty",
+        "Collisions with pedestrians",
+        "Collisions with vehicles",
+        "Collisions with layout",
+        "Red lights infractions",
+        "Stop sign infractions",
+        "Off-road infractions",
+        "Route deviations",
+        "Route timeouts",
+        "Agent blocked",
+        "Yield emergency vehicles infractions",
+        "Scenario timeouts",
+        "Min speed infractions"
+    ]
+}

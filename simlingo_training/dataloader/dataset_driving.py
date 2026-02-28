@@ -237,32 +237,27 @@ class Data_Driving(BaseDataset):  # pylint: disable=locally-disabled, invalid-na
         # self.use_classification = True
         if self.use_classification:
             # print(measurement_file_current, '******************')
-            # Extract the relative path after simlingo_v2_2025_01_10
-            # Original: /data/datasets/driving/simlingo_data/simlingo_v2_2025_01_10/data/simlingo/...
-            # Target: /data/workspace/UHQ4SGH/mini_vlx/database/simlingo_v2_2025_01_10/classification_3head/simlingo/...
-            if 'simlingo_v2_2025_01_10' in measurement_file_current:
-                # Extract path after simlingo_v2_2025_01_10/data/simlingo
-                parts = measurement_file_current.split('simlingo_v2_2025_01_10/data/simlingo/')
-                if len(parts) == 2:
-                    relative_path = parts[1]
-                    classification_file_path = f"/data/workspace/UHQ4SGH/mini_vlx/database/simlingo_v2_2025_01_10/classification_3head/simlingo/{relative_path}"
-                    classification_file_path = classification_file_path.replace('measurements', 'classification')
-                    # exit()
-                    # do not use evaluation routes!!!  后续考虑，val是否需要加载分类器
-                    try:
-                        with gzip.open(classification_file_path, 'rt') as f:
-                            classification_file = ujson.load(f)
-                            classification_exists = True
-                    except (FileNotFoundError, ujson.JSONDecodeError):
-                        classification_exists = False
-                        classification_file = None
+            # 直接基于 measurement 路径构造 classification 路径，避免机器相关硬编码路径
+            # 例如：.../data/simlingo/.../measurements/xxxx.json.gz
+            #   -> .../classification_3head/simlingo/.../classification/xxxx.json.gz
+            classification_file_path = measurement_file_current.replace('/data/simlingo/', '/classification_3head/simlingo/')
+            classification_file_path = classification_file_path.replace('measurements', 'classification')
 
-                    if classification_file is not None:
-                        class_label1 = classification_file['action_route']["class_id"]
-                        class_label2 = classification_file['action_speed']["class_id"]
-                        class_label3 = classification_file['reason_speed']["class_id"]
-                        class_label_all = (class_label1, class_label2, class_label3)
-                        # print(class_label_all, '=================class labels=================')
+            # do not use evaluation routes!!!  后续考虑，val是否需要加载分类器
+            try:
+                with gzip.open(classification_file_path, 'rt') as f:
+                    classification_file = ujson.load(f)
+                    classification_exists = True
+            except (FileNotFoundError, ujson.JSONDecodeError):
+                classification_exists = False
+                classification_file = None
+
+            if classification_file is not None:
+                class_label1 = classification_file['action_route']["class_id"]
+                class_label2 = classification_file['action_speed']["class_id"]
+                class_label3 = classification_file['reason_speed']["class_id"]
+                class_label_all = (class_label1, class_label2, class_label3)
+                # print(class_label_all, '=================class labels=================')
 
         # {
         #     "image": "/data/.../rgb/0123.jpg",

@@ -1,0 +1,26 @@
+
+CommandNotFoundError: Your shell has not been properly configured to use 'conda activate'.
+To initialize your shell, run
+
+    $ conda init <SHELL_NAME>
+
+Currently supported shells are:
+  - bash
+  - fish
+  - tcsh
+  - xonsh
+  - zsh
+  - powershell
+
+See 'conda init --help' for more information and options.
+
+IMPORTANT: You may need to close and restart your shell after running 'conda init'.
+
+
+sh: line 1: xdg-user-dir: command not found
+LowLevelFatalError [File:Unknown] [Line: 1214] 
+GameThread timed out waiting for RenderThread after 60.00 secs
+Signal 11 caught.
+Malloc Size=65538 LargeMemoryPoolOffset=65554 
+/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla/CarlaUE4.sh: line 5: 3068286 Segmentation fault      (core dumped) "$UE4_PROJECT_ROOT/CarlaUE4/Binaries/Linux/CarlaUE4-Linux-Shipping" CarlaUE4 "$@"
+Terminated

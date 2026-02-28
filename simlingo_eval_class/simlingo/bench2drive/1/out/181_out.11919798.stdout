@@ -1,0 +1,566 @@
+JOB ID 11919798
+/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla/CarlaUE4.sh -RenderOffScreen -nosound -carla-rpc-port=12800 None
+4.26.2-0+++UE4+Release-4.26 522 0
+Disabling core dumps.
+load_world success , attempts=0
+traffic_manager init success, try_time=0
+
+[1m========= Preparing RouteScenario_25968 (repetition 0) =========[0m
+[1m> Loading the world[0m
+[1m> Setting up the agent[0m
+path to conf file: /home/uhq4sgh/code/mini_vlx/model/my_class/checkpoints/last.ckpt/pytorch_model.pt+RouteScenario_25968_rep0_Town07_VanillaSignalizedTurnEncounterGreenLight_1_0_02_11_11_15_34
+Config path: /home/uhq4sgh/code/mini_vlx/model/my_class/checkpoints/last.ckpt/pytorch_model.pt
+Save path root: RouteScenario_25968_rep0_Town07_VanillaSignalizedTurnEncounterGreenLight_1_0_02_11_11_15_34
+[91mUsing /home/uhq4sgh/code/mini_vlx/pretrained/InternVL2-1B as the image encoder.[0m
+Using PEFT model
+trainable params: 17,596,416 || all params: 647,260,288 || trainable%: 2.7186
+[1m> Running the route[0m
+=== [Agent] -- Wallclock = 2026-02-11 11:15:55.447 -- System time = 0.000 -- Game time = 0.050 -- Ratio = 0.000x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:15:55.703 -- System time = 0.257 -- Game time = 0.100 -- Ratio = 0.389x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:01.515 -- System time = 6.069 -- Game time = 0.150 -- Ratio = 0.025x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:06.402 -- System time = 10.955 -- Game time = 0.200 -- Ratio = 0.018x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:11.215 -- System time = 15.769 -- Game time = 0.250 -- Ratio = 0.016x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:15.968 -- System time = 20.522 -- Game time = 0.300 -- Ratio = 0.015x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:20.860 -- System time = 25.413 -- Game time = 0.350 -- Ratio = 0.014x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:25.718 -- System time = 30.271 -- Game time = 0.400 -- Ratio = 0.013x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:30.588 -- System time = 35.141 -- Game time = 0.450 -- Ratio = 0.013x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:35.424 -- System time = 39.977 -- Game time = 0.500 -- Ratio = 0.013x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:40.155 -- System time = 44.708 -- Game time = 0.550 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:45.107 -- System time = 49.660 -- Game time = 0.600 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:49.928 -- System time = 54.481 -- Game time = 0.650 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:52.015 -- System time = 56.568 -- Game time = 0.700 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:16:56.757 -- System time = 61.311 -- Game time = 0.750 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:01.578 -- System time = 66.131 -- Game time = 0.800 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:06.672 -- System time = 71.226 -- Game time = 0.850 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:11.478 -- System time = 76.031 -- Game time = 0.900 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:16.212 -- System time = 80.765 -- Game time = 0.950 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:20.892 -- System time = 85.445 -- Game time = 1.000 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:25.694 -- System time = 90.247 -- Game time = 1.050 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:30.619 -- System time = 95.172 -- Game time = 1.100 -- Ratio = 0.012x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:35.454 -- System time = 100.008 -- Game time = 1.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:40.277 -- System time = 104.831 -- Game time = 1.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:45.073 -- System time = 109.627 -- Game time = 1.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:49.801 -- System time = 114.355 -- Game time = 1.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:54.812 -- System time = 119.365 -- Game time = 1.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:17:59.651 -- System time = 124.205 -- Game time = 1.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:04.392 -- System time = 128.946 -- Game time = 1.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:09.108 -- System time = 133.662 -- Game time = 1.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:13.840 -- System time = 138.393 -- Game time = 1.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:18.925 -- System time = 143.478 -- Game time = 1.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:23.690 -- System time = 148.243 -- Game time = 1.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:28.537 -- System time = 153.090 -- Game time = 1.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:33.377 -- System time = 157.930 -- Game time = 1.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:38.217 -- System time = 162.770 -- Game time = 1.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:43.175 -- System time = 167.728 -- Game time = 1.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:47.940 -- System time = 172.494 -- Game time = 1.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:50.899 -- System time = 175.452 -- Game time = 1.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:18:55.771 -- System time = 180.325 -- Game time = 2.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:00.615 -- System time = 185.169 -- Game time = 2.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:05.649 -- System time = 190.202 -- Game time = 2.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:10.454 -- System time = 195.008 -- Game time = 2.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:15.326 -- System time = 199.879 -- Game time = 2.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:20.087 -- System time = 204.641 -- Game time = 2.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:24.905 -- System time = 209.459 -- Game time = 2.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:29.850 -- System time = 214.403 -- Game time = 2.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:34.590 -- System time = 219.143 -- Game time = 2.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:39.326 -- System time = 223.880 -- Game time = 2.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:44.005 -- System time = 228.558 -- Game time = 2.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:48.739 -- System time = 233.292 -- Game time = 2.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:53.738 -- System time = 238.292 -- Game time = 2.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:19:58.459 -- System time = 243.012 -- Game time = 2.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:03.242 -- System time = 247.796 -- Game time = 2.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:08.052 -- System time = 252.605 -- Game time = 2.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:12.843 -- System time = 257.396 -- Game time = 2.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:17.808 -- System time = 262.361 -- Game time = 2.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:22.615 -- System time = 267.168 -- Game time = 2.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:27.473 -- System time = 272.026 -- Game time = 2.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:32.298 -- System time = 276.851 -- Game time = 3.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:37.098 -- System time = 281.651 -- Game time = 3.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:42.115 -- System time = 286.668 -- Game time = 3.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:46.893 -- System time = 291.446 -- Game time = 3.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:51.691 -- System time = 296.245 -- Game time = 3.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:20:56.500 -- System time = 301.053 -- Game time = 3.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:01.281 -- System time = 305.835 -- Game time = 3.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:06.325 -- System time = 310.879 -- Game time = 3.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:11.178 -- System time = 315.732 -- Game time = 3.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:15.954 -- System time = 320.507 -- Game time = 3.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:20.818 -- System time = 325.372 -- Game time = 3.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:25.662 -- System time = 330.216 -- Game time = 3.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:30.772 -- System time = 335.325 -- Game time = 3.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:35.599 -- System time = 340.153 -- Game time = 3.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:40.539 -- System time = 345.092 -- Game time = 3.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:45.411 -- System time = 349.964 -- Game time = 3.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:50.245 -- System time = 354.798 -- Game time = 3.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:21:55.369 -- System time = 359.923 -- Game time = 3.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:00.242 -- System time = 364.795 -- Game time = 3.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:05.077 -- System time = 369.630 -- Game time = 3.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:09.768 -- System time = 374.321 -- Game time = 4.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:14.678 -- System time = 379.231 -- Game time = 4.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:19.699 -- System time = 384.252 -- Game time = 4.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:24.490 -- System time = 389.044 -- Game time = 4.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:29.375 -- System time = 393.928 -- Game time = 4.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:34.220 -- System time = 398.773 -- Game time = 4.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:39.107 -- System time = 403.660 -- Game time = 4.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:44.150 -- System time = 408.703 -- Game time = 4.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:48.996 -- System time = 413.549 -- Game time = 4.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:53.782 -- System time = 418.335 -- Game time = 4.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:22:58.586 -- System time = 423.139 -- Game time = 4.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:03.460 -- System time = 428.013 -- Game time = 4.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:08.477 -- System time = 433.031 -- Game time = 4.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:13.264 -- System time = 437.817 -- Game time = 4.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:18.153 -- System time = 442.706 -- Game time = 4.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:22.931 -- System time = 447.484 -- Game time = 4.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:27.791 -- System time = 452.345 -- Game time = 4.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:32.751 -- System time = 457.305 -- Game time = 4.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:37.487 -- System time = 462.040 -- Game time = 4.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:42.250 -- System time = 466.803 -- Game time = 4.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:47.089 -- System time = 471.642 -- Game time = 5.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:51.978 -- System time = 476.532 -- Game time = 5.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:55.023 -- System time = 479.576 -- Game time = 5.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:23:59.877 -- System time = 484.430 -- Game time = 5.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:04.656 -- System time = 489.209 -- Game time = 5.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:09.400 -- System time = 493.954 -- Game time = 5.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:14.143 -- System time = 498.697 -- Game time = 5.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:19.032 -- System time = 503.585 -- Game time = 5.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:23.732 -- System time = 508.286 -- Game time = 5.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:28.494 -- System time = 513.047 -- Game time = 5.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:33.416 -- System time = 517.969 -- Game time = 5.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:38.322 -- System time = 522.875 -- Game time = 5.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:43.301 -- System time = 527.855 -- Game time = 5.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:44.510 -- System time = 529.063 -- Game time = 5.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:49.269 -- System time = 533.823 -- Game time = 5.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:54.094 -- System time = 538.647 -- Game time = 5.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:24:58.897 -- System time = 543.451 -- Game time = 5.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:03.899 -- System time = 548.452 -- Game time = 5.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:08.730 -- System time = 553.283 -- Game time = 5.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:13.577 -- System time = 558.130 -- Game time = 5.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:18.339 -- System time = 562.892 -- Game time = 6.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:23.279 -- System time = 567.833 -- Game time = 6.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:28.375 -- System time = 572.929 -- Game time = 6.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:33.228 -- System time = 577.781 -- Game time = 6.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:38.088 -- System time = 582.641 -- Game time = 6.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:42.934 -- System time = 587.488 -- Game time = 6.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:47.745 -- System time = 592.299 -- Game time = 6.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:52.645 -- System time = 597.198 -- Game time = 6.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:25:57.360 -- System time = 601.913 -- Game time = 6.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:02.114 -- System time = 606.668 -- Game time = 6.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:06.955 -- System time = 611.509 -- Game time = 6.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:11.911 -- System time = 616.464 -- Game time = 6.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:16.958 -- System time = 621.512 -- Game time = 6.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:21.819 -- System time = 626.373 -- Game time = 6.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:26.681 -- System time = 631.234 -- Game time = 6.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:31.431 -- System time = 635.984 -- Game time = 6.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:36.193 -- System time = 640.747 -- Game time = 6.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:41.169 -- System time = 645.722 -- Game time = 6.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:45.894 -- System time = 650.448 -- Game time = 6.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:50.663 -- System time = 655.216 -- Game time = 6.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:26:55.524 -- System time = 660.077 -- Game time = 7.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:00.435 -- System time = 664.988 -- Game time = 7.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:05.447 -- System time = 670.000 -- Game time = 7.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:10.208 -- System time = 674.761 -- Game time = 7.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:15.103 -- System time = 679.657 -- Game time = 7.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:19.947 -- System time = 684.500 -- Game time = 7.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:24.757 -- System time = 689.311 -- Game time = 7.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:29.710 -- System time = 694.264 -- Game time = 7.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:34.611 -- System time = 699.164 -- Game time = 7.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:39.414 -- System time = 703.968 -- Game time = 7.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:41.165 -- System time = 705.719 -- Game time = 7.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:45.944 -- System time = 710.497 -- Game time = 7.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:47.619 -- System time = 712.172 -- Game time = 7.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:52.422 -- System time = 716.975 -- Game time = 7.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:27:57.223 -- System time = 721.776 -- Game time = 7.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:02.021 -- System time = 726.574 -- Game time = 7.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:04.487 -- System time = 729.041 -- Game time = 7.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:09.525 -- System time = 734.079 -- Game time = 7.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:11.386 -- System time = 735.939 -- Game time = 7.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:16.255 -- System time = 740.808 -- Game time = 7.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:21.039 -- System time = 745.592 -- Game time = 8.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:25.824 -- System time = 750.377 -- Game time = 8.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:30.972 -- System time = 755.526 -- Game time = 8.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:35.981 -- System time = 760.534 -- Game time = 8.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:40.761 -- System time = 765.315 -- Game time = 8.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:45.639 -- System time = 770.192 -- Game time = 8.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:50.427 -- System time = 774.980 -- Game time = 8.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:28:55.378 -- System time = 779.931 -- Game time = 8.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:00.160 -- System time = 784.714 -- Game time = 8.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:04.920 -- System time = 789.473 -- Game time = 8.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:09.810 -- System time = 794.363 -- Game time = 8.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:14.661 -- System time = 799.214 -- Game time = 8.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:19.694 -- System time = 804.247 -- Game time = 8.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:24.567 -- System time = 809.121 -- Game time = 8.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:29.362 -- System time = 813.916 -- Game time = 8.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:34.191 -- System time = 818.744 -- Game time = 8.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:38.954 -- System time = 823.507 -- Game time = 8.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:43.958 -- System time = 828.511 -- Game time = 8.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:48.711 -- System time = 833.265 -- Game time = 8.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:53.494 -- System time = 838.047 -- Game time = 8.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:29:58.358 -- System time = 842.911 -- Game time = 9.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:03.165 -- System time = 847.718 -- Game time = 9.050 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:08.124 -- System time = 852.677 -- Game time = 9.100 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=30.717941, y=-5.361187, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:12.947 -- System time = 857.500 -- Game time = 9.150 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:17.817 -- System time = 862.371 -- Game time = 9.200 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:22.703 -- System time = 867.256 -- Game time = 9.250 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:27.451 -- System time = 872.004 -- Game time = 9.300 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:32.428 -- System time = 876.981 -- Game time = 9.350 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:37.308 -- System time = 881.861 -- Game time = 9.400 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:42.048 -- System time = 886.601 -- Game time = 9.450 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:46.766 -- System time = 891.320 -- Game time = 9.500 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:51.519 -- System time = 896.072 -- Game time = 9.550 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:30:56.515 -- System time = 901.068 -- Game time = 9.600 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:01.283 -- System time = 905.837 -- Game time = 9.650 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:06.118 -- System time = 910.671 -- Game time = 9.700 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:10.877 -- System time = 915.430 -- Game time = 9.750 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:15.652 -- System time = 920.205 -- Game time = 9.800 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:20.641 -- System time = 925.194 -- Game time = 9.850 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:25.501 -- System time = 930.054 -- Game time = 9.900 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:30.304 -- System time = 934.857 -- Game time = 9.950 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:35.116 -- System time = 939.669 -- Game time = 10.000 -- Ratio = 0.011x
+WARNING: Cannot spawn actor vehicle.* at position Location(x=37.059505, y=-3.554133, z=0.226764)
+=== [Agent] -- Wallclock = 2026-02-11 11:31:39.996 -- System time = 944.550 -- Game time = 10.050 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:31:45.030 -- System time = 949.583 -- Game time = 10.100 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:31:49.981 -- System time = 954.535 -- Game time = 10.150 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:31:54.784 -- System time = 959.337 -- Game time = 10.200 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:31:59.652 -- System time = 964.205 -- Game time = 10.250 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:04.469 -- System time = 969.022 -- Game time = 10.300 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:09.505 -- System time = 974.058 -- Game time = 10.350 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:14.282 -- System time = 978.835 -- Game time = 10.400 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:19.047 -- System time = 983.600 -- Game time = 10.450 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:23.827 -- System time = 988.380 -- Game time = 10.500 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:28.672 -- System time = 993.225 -- Game time = 10.550 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:33.738 -- System time = 998.292 -- Game time = 10.600 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:38.537 -- System time = 1003.090 -- Game time = 10.650 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:43.291 -- System time = 1007.844 -- Game time = 10.700 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:48.078 -- System time = 1012.631 -- Game time = 10.750 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:52.825 -- System time = 1017.379 -- Game time = 10.800 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:32:57.821 -- System time = 1022.374 -- Game time = 10.850 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:02.601 -- System time = 1027.155 -- Game time = 10.900 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:07.418 -- System time = 1031.971 -- Game time = 10.950 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:12.147 -- System time = 1036.700 -- Game time = 11.000 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:16.924 -- System time = 1041.477 -- Game time = 11.050 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:21.889 -- System time = 1046.443 -- Game time = 11.100 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:26.568 -- System time = 1051.121 -- Game time = 11.150 -- Ratio = 0.011x
+=== [Agent] -- Wallclock = 2026-02-11 11:33:31.412 -- System time = 1055.965 -- Game time = 11.200 -- Ratio = 0.011x
+[1m> Stopping the route[0m
+
+[1m========= Results of RouteScenario_25968 (repetition 0) ------ [91mFAILURE[0m [1m=========[0m
+
+╒═══════════════════════╤═════════════════════╕
+│ Start Time            │ 2026-02-11 11:15:55 │
+├───────────────────────┼─────────────────────┤
+│ End Time              │ 2026-02-11 11:33:37 │
+├───────────────────────┼─────────────────────┤
+│ System Time           │ 1061.99s            │
+├───────────────────────┼─────────────────────┤
+│ Game Time             │ 11.2s               │
+├───────────────────────┼─────────────────────┤
+│ Ratio (Game / System) │ 0.011               │
+╘═══════════════════════╧═════════════════════╛
+
+╒═══════════════════════╤═════════╤═════════╕
+│ Criterion             │ Result  │ Value   │
+├───────────────────────┼─────────┼─────────┤
+│ RouteCompletionTest   │ [92mSUCCESS[0m │ 100 %   │
+├───────────────────────┼─────────┼─────────┤
+│ OutsideRouteLanesTest │ [91mFAILURE[0m │ 14.07 % │
+├───────────────────────┼─────────┼─────────┤
+│ CollisionTest         │ [92mSUCCESS[0m │ 0 times │
+├───────────────────────┼─────────┼─────────┤
+│ RunningRedLightTest   │ [92mSUCCESS[0m │ 0 times │
+├───────────────────────┼─────────┼─────────┤
+│ RunningStopTest       │ [92mSUCCESS[0m │ 0 times │
+├───────────────────────┼─────────┼─────────┤
+│ MinSpeedTest          │ [91mFAILURE[0m │ 511.7 % │
+├───────────────────────┼─────────┼─────────┤
+│ InRouteTest           │ [92mSUCCESS[0m │         │
+├───────────────────────┼─────────┼─────────┤
+│ AgentBlockedTest      │ [92mSUCCESS[0m │         │
+├───────────────────────┼─────────┼─────────┤
+│ ScenarioTimeoutTest   │ [92mSUCCESS[0m │ 0 times │
+├───────────────────────┼─────────┼─────────┤
+│ Timeout               │ [92mSUCCESS[0m │         │
+╘═══════════════════════╧═════════╧═════════╛
+
+[1m> Registering the route statistics[0m
+False
+cost time=1082.5475375652313
+[1m> Registering the global statistics[0m
+
+------------------------------------------------------------
+Sender: LSF System <jdl1fe@rng-dl01-w001>
+Subject: Job 11919798: <AUTO_simlingo_1_bench2drive_181> in cluster <rng-dl01> Done
+
+Job <AUTO_simlingo_1_bench2drive_181> was submitted from host <rng-dl01-login2> by user <uhq4sgh> in cluster <rng-dl01> at Wed Feb 11 10:47:15 2026
+Job was executed on host(s) <4*rng-dl01-w001>, in queue <batch_a100>, as user <uhq4sgh> in cluster <rng-dl01> at Wed Feb 11 11:14:20 2026
+</home/uhq4sgh> was used as the home directory.
+</home/uhq4sgh/code/mini_vlx> was used as the working directory.
+Started at Wed Feb 11 11:14:20 2026
+Terminated at Wed Feb 11 11:33:38 2026
+Results reported at Wed Feb 11 11:33:38 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash
+#BSUB -J AUTO_simlingo_1_bench2drive_181
+#BSUB -o /home/uhq4sgh/code/mini_vlx/simlingo_eval_class/simlingo/bench2drive/1/out/181_out.%J.stdout
+#BSUB -e /home/uhq4sgh/code/mini_vlx/simlingo_eval_class/simlingo/bench2drive/1/err/181_err.%J.stderr
+#BSUB -n 4
+#BSUB -M 4000
+#BSUB -W 3:00
+#BSUB -gpu "num=1:aff=no"
+#BSUB -q batch_a100
+##BSUB -q batch_h200
+##BSUB -U rsv_cr_h100
+##BSUB -U resv_cr_tfx_h200
+##BSUB -m rng-dl01-w24n07
+
+echo JOB ID $LSB_JOBID
+
+conda activate simlingo
+cd /home/uhq4sgh/code/mini_vlx
+
+export CARLA_ROOT=/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla
+export PYTHONPATH=$PYTHONPATH:/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla/PythonAPI/carla
+export PYTHONPATH=$PYTHONPATH:/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla/PythonAPI/carla/dist/carla-0.9.15-py3.7-linux-x86_64.egg
+export PYTHONPATH=$PYTHONPATH:/home/uhq4sgh/code/mini_vlx/Bench2Drive/leaderboard
+export PYTHONPATH=$PYTHONPATH:/home/uhq4sgh/code/mini_vlx/Bench2Drive/scenario_runner
+export SCENARIO_RUNNER_ROOT=/home/uhq4sgh/code/mini_vlx/Bench2Drive/scenario_runner
+
+export SAVE_PATH=/home/uhq4sgh/code/mini_vlx/simlingo_eval_class/simlingo/bench2drive/1/viz/181
+
+python -u /home/uhq4sgh/code/mini_vlx/Bench2Drive/leaderboard/leaderboard/leaderboard_evaluator.py --routes=/home/uhq4sgh/code/mini_vlx/leaderboard/data/bench2drive_split/bench2drive_181.xml \
+--repetitions=1 \
+--track=SENSORS \
+--checkpoint=/home/uhq4sgh/code/mini_vlx/simlingo_eval_class/simlingo/bench2drive/1/res/181_res.json \
+--timeout=600 \
+--agent=/home/uhq4sgh/code/mini_vlx/team_code/agent_simlingo.py \
+--agent-config=/home/uhq4sgh/code/mini_vlx/model/my_class/checkpoints/last.ckpt/pytorch_model.pt \
+--traffic-manager-seed=1 \
+--port=12800 \
+--traffic-manager-port=38400
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   2405.00 sec.
+    Max Memory :                                 5302 MB
+    Average Memory :                             4594.10 MB
+    Total Requested Memory :                     16000.00 MB
+    Delta Memory :                               10698.00 MB
+    Max Swap :                                   -
+    Max Processes :                              6
+    Max Threads :                                248
+    Run time :                                   1158 sec.
+    Turnaround time :                            2783 sec.
+
+The output (if any) is above this job summary.
+
+
+
+PS:
+
+Read file </home/uhq4sgh/code/mini_vlx/simlingo_eval_class/simlingo/bench2drive/1/err/181_err.11919798.stderr> for stderr output of this job.
+
