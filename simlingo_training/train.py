@@ -17,6 +17,9 @@ from simlingo_training.utils.logging_project import setup_logging, sync_wandb
 from simlingo_training.config import TrainConfig
 from simlingo_training.callbacks.visualise import VisualiseCallback
 
+# import warnings
+# # 过滤掉这条特定的 DDP 警告
+# warnings.filterwarnings("ignore", message=".*find_unused_parameters=True was specified in DDP constructor.*")
 
 @hydra.main(config_path=f"config", config_name="config", version_base="1.1")
 def main(cfg: TrainConfig):
@@ -101,10 +104,18 @@ def main(cfg: TrainConfig):
     loggers.append(wandblogger)
 
     strategy = cfg.strategy
+    # if strategy == "deepspeed_stage_2":
+    #     strategy = pl.strategies.DeepSpeedStrategy(
+    #         stage=2, loss_scale=cfg.fp16_loss_scale, logging_batch_size_per_gpu=cfg.data_module.batch_size
+    #     )
+
     if strategy == "deepspeed_stage_2":
         strategy = pl.strategies.DeepSpeedStrategy(
             stage=2, loss_scale=cfg.fp16_loss_scale, logging_batch_size_per_gpu=cfg.data_module.batch_size
         )
+    elif strategy == "ddp":
+        # DDP with find_unused_parameters for handling skipped classification labels
+        strategy = pl.strategies.DDPStrategy(find_unused_parameters=True)
 
     checkpoint_callback = pl.callbacks.ModelCheckpoint(
         save_top_k=-1,
@@ -130,6 +141,8 @@ def main(cfg: TrainConfig):
     
     print(f"Number of GPUS: {cfg.gpus}")
     overfit = 0
+
+    limit_train_batches = 1.0  # 全部数据是 1.0，调试时可以设置为一个较小的数值，例如 0.1 或 5 来快速迭代模型训练过程，正式训练时设置为 1.0 来使用全部数据。
     
     if cfg.gpus >= 1:
         trainer = Trainer(
@@ -140,7 +153,7 @@ def main(cfg: TrainConfig):
             # enable_checkpointing=False,
             gradient_clip_val=0.3,
             # gradient_clip_algorithm="value",
-            # log_every_n_steps=10,
+            log_every_n_steps=1,
             logger=loggers,
             # max_steps=cfg.max_steps,
             precision=cfg.precision,
@@ -149,6 +162,7 @@ def main(cfg: TrainConfig):
             # use_distributed_sampler=False,
             max_epochs=cfg.max_epochs,
             overfit_batches=overfit,
+            limit_train_batches=limit_train_batches if limit_train_batches > 0 else 1.0,
             check_val_every_n_epoch=cfg.val_every_n_epochs,
             # val_check_interval=cfg.val_check_interval,
         )

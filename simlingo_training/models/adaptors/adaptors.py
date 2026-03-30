@@ -270,11 +270,11 @@ class DrivingAdaptor(nn.Module):
                 avg_loss_cls_3 = (loss_cls_3 * valid_mask_3).sum() / valid_mask_3.sum().clamp(min=1)
 
                 # 打印分类loss值与有效标签数，便于排查 loss 全 0（通常是有效标签数为 0）
-                print(
-                    f"[Classification Loss] action_route: {avg_loss_cls_1:.4f} (valid={valid_cnt_1}), "
-                    f"action_speed: {avg_loss_cls_2:.4f} (valid={valid_cnt_2}), "
-                    f"reason_speed: {avg_loss_cls_3:.4f} (valid={valid_cnt_3})"
-                )
+                # print(
+                #     f"[Classification Loss] action_route: {avg_loss_cls_1:.4f} (valid={valid_cnt_1}), "
+                #     f"action_speed: {avg_loss_cls_2:.4f} (valid={valid_cnt_2}), "
+                #     f"reason_speed: {avg_loss_cls_3:.4f} (valid={valid_cnt_3})"
+                # )
                 
                 loss_dict["cls_action_route_loss"] = (loss_cls_1, valid_mask_1.long())
                 loss_dict["cls_action_speed_loss"] = (loss_cls_2, valid_mask_2.long())

@@ -298,6 +298,18 @@ class DrivingModel(pl.LightningModule):
 
         # log the loss
         self.log("train/loss", output.loss, on_step=True, on_epoch=True, prog_bar=True, logger=True)
+        
+        # 打印格式化的 loss 日志
+        loss_value = output.loss.item() if hasattr(output.loss, 'item') else float(output.loss)
+        epoch = self.current_epoch
+        step = self.global_step
+        print(f"[Epoch {epoch}] Step {step}: train/loss = {loss_value:.4f}")
+        
+        # # 单独记录分类损失（如果存在）
+        # if "cls_action_route_loss" in logs.loss_averages:
+        #     self.log("train/cls_action_route_loss", logs.loss_averages["cls_action_route_loss"], on_step=False, on_epoch=True)
+        #     self.log("train/cls_action_speed_loss", logs.loss_averages["cls_action_speed_loss"], on_step=False, on_epoch=True)
+        #     self.log("train/cls_reason_speed_loss", logs.loss_averages["cls_reason_speed_loss"], on_step=False, on_epoch=True)
 
         return {"loss": output.loss, "outputs": output}
 
@@ -310,6 +322,12 @@ class DrivingModel(pl.LightningModule):
 
         # log the loss
         self.log("val/loss", output.loss, on_step=False, on_epoch=True, prog_bar=True, logger=True)
+        
+        # 单独记录分类损失（如果存在）
+        if "cls_action_route_loss" in logs.loss_averages:
+            self.log("val/cls_action_route_loss", logs.loss_averages["cls_action_route_loss"], on_step=False, on_epoch=True)
+            self.log("val/cls_action_speed_loss", logs.loss_averages["cls_action_speed_loss"], on_step=False, on_epoch=True)
+            self.log("val/cls_reason_speed_loss", logs.loss_averages["cls_reason_speed_loss"], on_step=False, on_epoch=True)
 
         return {"loss": output.loss, "outputs": output}
 
@@ -758,6 +776,6 @@ class DrivingModel(pl.LightningModule):
         else:
             max_steps = self.trainer.max_steps
         scheduler = torch.optim.lr_scheduler.OneCycleLR(
-            optimizer, max_lr=self.lr, total_steps=max_steps, pct_start=self.pct_start, verbose=False
+            optimizer, max_lr=self.lr, total_steps=max_steps, pct_start=self.pct_start  # ，verbose=False
         )
         return {"optimizer": optimizer, "lr_scheduler": {"scheduler": scheduler, "frequency": 1, "interval": "step"}}

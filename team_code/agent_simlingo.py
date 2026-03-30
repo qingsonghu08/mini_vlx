@@ -147,14 +147,22 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
 
         #load config from .hydra folder
         # self.config_load_path = Path(self.config_path) / 'simlingo' / '.hydra' / 'config.yaml'
-        self.config_load_path = Path(self.config_path).parent.parent.parent / '.hydra' / 'config.yaml'
+        # self.config_load_path =  Path(self.config_path).parent.parent.parent / '.hydra' / 'config.yaml'
+        self.config_load_path =  Path(self.config_path).parent.parent.parent / '.hydra' / 'config_path.yaml'
+
         with open(self.config_load_path, 'r') as file:
             cfg = OmegaConf.load(file)
         self.cfg = cfg
         self.cfg.model.vision_model.use_global_img = cfg.data_module.use_global_img
     
         # print(cfg.model.vision_model.variant, '====cfg.model.vision_model.variant path3 ====')
-        processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
+        # breakpoint()
+        try:
+            processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True, local_files_only=True)
+        except Exception as e:
+            print(f"Failed to load processor from {cfg.model.vision_model.variant}: {e}")
+            print("Loading from local path: /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained/InternVL2-1B")
+            processor = AutoProcessor.from_pretrained("/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained/InternVL2-1B", trust_remote_code=True)
 
         if 'tokenizer' in processor.__dict__:
                 self.tokenizer = processor.tokenizer
@@ -814,6 +822,37 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
 
         return control
 
+    # def control_pid(self, route_waypoints, velocity, speed_waypoints):
+    #     """
+    #     Predicts vehicle control with a PID controller.
+    #     Used for waypoint predictions
+    #     """
+    #     assert route_waypoints.size(0) == 1
+    #     route_waypoints = route_waypoints[0].data.cpu().numpy()
+    #     speed = velocity[0].data.cpu().numpy()
+    #     speed_waypoints = speed_waypoints[0].data.cpu().numpy()
+
+    #     # m / s required to drive
+    #     one_second = int(self.config.carla_fps // (self.config.wp_dilation * self.config.data_save_freq))
+    #     half_second = one_second // 2
+    #     desired_speed = np.linalg.norm(speed_waypoints[half_second - 2] - speed_waypoints[one_second - 2]) * 2.0
+
+    #     brake = ((desired_speed < self.config.brake_speed) or ((speed / desired_speed) > self.config.brake_ratio))
+
+    #     delta = np.clip(desired_speed - speed, 0.0, self.config.clip_delta)
+    #     throttle = self.speed_controller.step(delta)
+    #     throttle = np.clip(throttle, 0.0, self.config.clip_throttle)
+    #     throttle = throttle if not brake else 0.0
+
+    #     route_interp = self.interpolate_waypoints(route_waypoints.squeeze())
+
+    #     steer = self.turn_controller.step(route_interp, speed)
+
+    #     steer = np.clip(steer, -1.0, 1.0)
+    #     steer = round(steer, 3)
+
+    #     return steer, throttle, brake
+
     def control_pid(self, route_waypoints, velocity, speed_waypoints):
         """
         Predicts vehicle control with a PID controller.
@@ -821,29 +860,30 @@ class LingoAgent(autonomous_agent.AutonomousAgent):
         """
         assert route_waypoints.size(0) == 1
         route_waypoints = route_waypoints[0].data.cpu().numpy()
-        speed = velocity[0].data.cpu().numpy()
+        speed = float(velocity[0].data.cpu().numpy())
         speed_waypoints = speed_waypoints[0].data.cpu().numpy()
 
         # m / s required to drive
         one_second = int(self.config.carla_fps // (self.config.wp_dilation * self.config.data_save_freq))
         half_second = one_second // 2
-        desired_speed = np.linalg.norm(speed_waypoints[half_second - 2] - speed_waypoints[one_second - 2]) * 2.0
+        desired_speed = float(np.linalg.norm(speed_waypoints[half_second - 2] - speed_waypoints[one_second - 2]) * 2.0)
 
         brake = ((desired_speed < self.config.brake_speed) or ((speed / desired_speed) > self.config.brake_ratio))
 
-        delta = np.clip(desired_speed - speed, 0.0, self.config.clip_delta)
+        delta = float(np.clip(desired_speed - speed, 0.0, self.config.clip_delta))
+
         throttle = self.speed_controller.step(delta)
         throttle = np.clip(throttle, 0.0, self.config.clip_throttle)
         throttle = throttle if not brake else 0.0
 
         route_interp = self.interpolate_waypoints(route_waypoints.squeeze())
-
         steer = self.turn_controller.step(route_interp, speed)
 
         steer = np.clip(steer, -1.0, 1.0)
         steer = round(steer, 3)
 
         return steer, throttle, brake
+
     
     # In: Waypoints NxD
     # Out: Waypoints NxD equally spaced 0.1 across D
@@ -974,14 +1014,21 @@ class ShadowLingoAgent(autonomous_agent.AutonomousAgent):
 
         #load config from .hydra folder
         # self.config_load_path = Path(self.config_path) / 'simlingo' / '.hydra' / 'config.yaml'
-        self.config_load_path = Path(self.config_path).parent.parent.parent / '.hydra' / 'config.yaml'
+        # self.config_load_path = Path(self.config_path).parent.parent.parent / '.hydra' / 'config.yaml'
+        self.config_load_path =  Path(self.config_path).parent.parent.parent / '.hydra' / 'config_path.yaml'
         with open(self.config_load_path, 'r') as file:
             cfg = OmegaConf.load(file)
         self.cfg = cfg
         self.cfg.model.vision_model.use_global_img = cfg.data_module.use_global_img
 
-
-        processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True)
+        processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True, local_files_only=True)
+        # try:
+            # processor = AutoProcessor.from_pretrained(cfg.model.vision_model.variant, trust_remote_code=True, local_files_only=True)
+        # except Exception as e:
+        #     print(f"Failed to load processor from {cfg.model.vision_model.variant}: {e}")
+        #     print("Loading from local path: /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained/InternVL2-1B")
+        #     processor = AutoProcessor.from_pretrained("/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/models/pretrained/InternVL2-1B", trust_remote_code=True)
+        
         if 'tokenizer' in processor.__dict__:
                 self.tokenizer = processor.tokenizer
         else:
@@ -1782,6 +1829,38 @@ class ShadowLingoAgent(autonomous_agent.AutonomousAgent):
 
     #     return control
 
+    # def control_pid(self, route_waypoints, velocity, speed_waypoints):
+    #     """
+    #     Predicts vehicle control with a PID controller.
+    #     Used for waypoint predictions
+    #     """
+    #     assert route_waypoints.size(0) == 1
+    #     route_waypoints = route_waypoints[0].data.cpu().numpy()
+    #     speed = velocity[0].data.cpu().numpy()
+    #     speed_waypoints = speed_waypoints[0].data.cpu().numpy()
+
+    #     # m / s required to drive
+    #     one_second = int(self.config.carla_fps // (self.config.wp_dilation * self.config.data_save_freq))
+    #     half_second = one_second // 2
+    #     desired_speed = np.linalg.norm(speed_waypoints[half_second - 2] - speed_waypoints[one_second - 2]) * 2.0
+
+    #     brake = ((desired_speed < self.config.brake_speed) or ((speed / desired_speed) > self.config.brake_ratio))
+
+    #     delta = np.clip(desired_speed - speed, 0.0, self.config.clip_delta)
+    #     throttle = self.speed_controller.step(delta)
+    #     throttle = np.clip(throttle, 0.0, self.config.clip_throttle)
+    #     throttle = throttle if not brake else 0.0
+
+    #     route_interp = self.interpolate_waypoints(route_waypoints.squeeze())
+
+    #     steer = self.turn_controller.step(route_interp, speed)
+
+    #     steer = np.clip(steer, -1.0, 1.0)
+    #     steer = round(steer, 3)
+
+    #     return steer, throttle, brake
+
+
     def control_pid(self, route_waypoints, velocity, speed_waypoints):
         """
         Predicts vehicle control with a PID controller.
@@ -1789,28 +1868,28 @@ class ShadowLingoAgent(autonomous_agent.AutonomousAgent):
         """
         assert route_waypoints.size(0) == 1
         route_waypoints = route_waypoints[0].data.cpu().numpy()
-        speed = velocity[0].data.cpu().numpy()
+        speed = float(velocity[0].data.cpu().numpy())
         speed_waypoints = speed_waypoints[0].data.cpu().numpy()
 
         # m / s required to drive
         one_second = int(self.config.carla_fps // (self.config.wp_dilation * self.config.data_save_freq))
         half_second = one_second // 2
-        desired_speed = np.linalg.norm(speed_waypoints[half_second - 2] - speed_waypoints[one_second - 2]) * 2.0
+        desired_speed = float(np.linalg.norm(speed_waypoints[half_second - 2] - speed_waypoints[one_second - 2]) * 2.0)
 
         brake = ((desired_speed < self.config.brake_speed) or ((speed / desired_speed) > self.config.brake_ratio))
 
-        delta = np.clip(desired_speed - speed, 0.0, self.config.clip_delta)
+        delta = float(np.clip(desired_speed - speed, 0.0, self.config.clip_delta))
+
         throttle = self.speed_controller.step(delta)
         throttle = np.clip(throttle, 0.0, self.config.clip_throttle)
         throttle = throttle if not brake else 0.0
 
         route_interp = self.interpolate_waypoints(route_waypoints.squeeze())
-
         steer = self.turn_controller.step(route_interp, speed)
 
         steer = np.clip(steer, -1.0, 1.0)
         steer = round(steer, 3)
-
+        
         return steer, throttle, brake
     
     # In: Waypoints NxD

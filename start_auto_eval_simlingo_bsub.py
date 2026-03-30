@@ -205,7 +205,7 @@ def generate_bsub_file_bench2drive(job, port, tm_port, queue_name, base_dir, com
 #BSUB -o {log_name}
 #BSUB -e {err_name}
 #BSUB -n 4
-#BSUB -M 4000
+#BSUB -M 8000
 #BSUB -W 3:00
 #BSUB -gpu "num=1:aff=no"
 #BSUB -q batch_a100
@@ -509,7 +509,7 @@ if __name__ == "__main__":
 
     # failed_routes_id = [102, 111, 172]
 
-    failed_routes_id = [75, 130, 174, 183, 184, 189, 191]
+    failed_routes_id =  [12, 30, 39, 47, 70, 75, 83, 102, 140, 183, 184, 191, 194, 195, 206, 210]
 
     # %%
     job_queue = []

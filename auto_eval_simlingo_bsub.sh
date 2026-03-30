@@ -8,11 +8,13 @@ set -e  # exit when error
 REPO_PATH="/home/uhq4sgh/code/mini_vlx"
 CARLA_ROOT="/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla"
 USERNAME="uhq4sgh"
-OUT_ROOT="simlingo_eval_class"
+OUT_ROOT="uhq4sgh/eval_out/simlingo_eval_retrain_baseline_wo_cot"
 
 # parameters you may want to change
-# MODEL_CHECKPOINT="model/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
-MODEL_CHECKPOINT="model/my_class/checkpoints/last.ckpt/pytorch_model.pt"
+# MODEL_CHECKPOINT="models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
+# MODEL_CHECKPOINT="models/my_class/checkpoints/last.ckpt/pytorch_model.pt"
+# MODEL_CHECKPOINT="/home/uhq4sgh/code/mini_vlx/outputs/2026_03_05_08_50_44_simlingo_seed3_class_20260305_0850/checkpoints/a.ckpt/last.pt"
+MODEL_CHECKPOINT="/home/uhq4sgh/code/mini_vlx/outputs/simlingo_baseline_20260319_1835/checkpoints/last.ckpt/pytorch_model.pt"
 SEEDS=(1)
 # SEEDS=(1 2 3)
 TRIES=3

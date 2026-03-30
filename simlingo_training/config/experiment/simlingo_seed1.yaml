@@ -1,6 +1,6 @@
 # @package _global_
 defaults:
-  - /data_module: carla_bucket_v12
+  - /data_module: carla_bucket_v12_dreamer
   - /model/vision_model: vlm
   - /data_module/base_dataset: dataset
 
@@ -26,9 +26,9 @@ data_module:
     bucket_path: database/bucketsv2_simlingo
     pred_len: 11
     cut_bottom_quarter: True
-    use_commentary: False
-    use_qa: False
-    use_classification: True
+    use_commentary: True
+    use_qa: True
+    use_classification: False
     num_classes: [8, 7, 10]
     qa_augmentation: True
     img_shift_augmentation: True

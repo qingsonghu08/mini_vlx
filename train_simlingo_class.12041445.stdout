@@ -1,0 +1,64 @@
+
+------------------------------------------------------------
+Sender: LSF System <jdl1fe@rng-dl01-w26n08>
+Subject: Job 12041445: <train_simlingo_class> in cluster <rng-dl01> Done
+
+Job <train_simlingo_class> was submitted from host <rng-dl01-login2> by user <uhq4sgh> in cluster <rng-dl01> at Tue Mar 17 03:13:30 2026
+Job was executed on host(s) <12*rng-dl01-w26n08>, in queue <batch_b200>, as user <uhq4sgh> in cluster <rng-dl01> at Thu Mar 19 18:35:24 2026
+</home/uhq4sgh> was used as the home directory.
+</home/uhq4sgh/code/mini_vlx> was used as the working directory.
+Started at Thu Mar 19 18:35:24 2026
+Terminated at Sun Mar 22 06:35:37 2026
+Results reported at Sun Mar 22 06:35:37 2026
+
+Your job looked like:
+
+------------------------------------------------------------
+# LSBATCH: User input
+#!/bin/bash -l
+## Scheduler parameters ##
+ 
+#BSUB -J "train_simlingo_class"                         # job name
+#BSUB -o train_simlingo_class.%J.stdout          # optional: Have output written to specific file
+#BSUB -e train_simlingo_class.%J.stdout          # optional: Have errors written to specific file
+#BSUB -q batch_b200                      # optional: use highend nodes w/ Volta GPUs (default: Geforce GPUs) e.g.rb_highend rb_basic rb_interactive
+##BSUB -U rsv_cr_h100
+## BSUB -U resv_cr_tfx_h200
+#BSUB -W 60:00                             # fill in desired wallclock time [hours,]minutes (hours are optional)
+#BSUB -n 12                               # min CPU cores, max CPU cores (max cores is optional)
+#BSUB -M 12000                             # fill in required amount of memory per CPU core(in Mbyte)
+#BSUB -R "span[hosts=1]"                 # optional: run on single host (if using more than 1 CPU cores)
+# #BSUB -R "span[ptile=28]"                # optional: fill in to specify cores per node (max 28)
+# #BSUB -P myProject                       # optional: fill in cluster project
+##BSUB -gpu "num=1:mig=2"                         # use 1 GPU (in explusive process mode)
+#BSUB -gpu "num=2:aff=no"    
+##BSUB -m rng-dl01-w26n09
+## Job parameters ##
+
+cd /home/uhq4sgh/code/mini_vlx
+
+## bash rng_train_b200.sh
+
+nohup bash rng_train_b200.sh > logs/train_baseline.log 2>&1 &
+
+## bsub -Is -q batch_b200 -n 8 -M 8000 -gpu "num=1:mode=exclusive_process" /bin/bash
+
+------------------------------------------------------------
+
+Successfully completed.
+
+Resource usage summary:
+
+    CPU time :                                   828734.00 sec.
+    Max Memory :                                 102180 MB
+    Average Memory :                             80832.91 MB
+    Total Requested Memory :                     144000.00 MB
+    Delta Memory :                               41820.00 MB
+    Max Swap :                                   -
+    Max Processes :                              62
+    Max Threads :                                642
+    Run time :                                   216012 sec.
+    Turnaround time :                            444127 sec.
+
+The output (if any) is above this job summary.
+

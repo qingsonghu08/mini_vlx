@@ -13,6 +13,15 @@ import sys
 from pathlib import Path
 
 import numpy as np
+if not hasattr(np, 'sctypes'):
+    np.sctypes = {
+        'int': [np.int8, np.int16, np.int32, np.int64],
+        'uint': [np.uint8, np.uint16, np.uint32, np.uint64],
+        'float': [np.float16, np.float32, np.float64],
+        'complex': [np.complex64, np.complex128],
+        'others': [bool, object, bytes, str, np.void],
+    }
+
 import cv2
 import torch
 import ujson
@@ -29,7 +38,7 @@ from simlingo_training.utils.projection import get_camera_intrinsics, project_po
 
 VIZ_DATA = False
 if Path("/home/uhq4sgh/code/mini_vlx/database/BUCKET2DATA_v2.pkl").exists():
-    print("BUCKET2DATA.pkl exists, skip data filtering")
+    print("BUCKET2DATA_v2.pkl exists, skip data filtering")
     with open("/home/uhq4sgh/code/mini_vlx/database/BUCKET2DATA_v2.pkl", "rb") as f:
         BUCKET2DATA = pkl.load(f)
 else:
@@ -383,11 +392,19 @@ class BaseDataset(Dataset):  # pylint: disable=locally-disabled, invalid-name
         # https://github.com/pytorch/pytorch/issues/13246#issuecomment-905703662
         # A workaround is to store the string lists as numpy byte objects
         # because they only have 1 refcount.
-        self.images = np.array(self.images).astype(np.string_)
-        self.boxes = np.array(self.boxes).astype(np.string_)
-        self.measurements = np.array(self.measurements).astype(np.string_)
+
+        # self.images = np.array(self.images).astype(np.string_)
+        # self.boxes = np.array(self.boxes).astype(np.string_)
+        # self.measurements = np.array(self.measurements).astype(np.string_)
+        # if dreamer:
+        #     self.alternative_trajectories = np.array(self.alternative_trajectories).astype(np.string_)
+
+        # L409附近，所有的 np.string_替换成np.bytes_
+        self.images = np.array(self.images).astype(np.bytes_)
+        self.boxes = np.array(self.boxes).astype(np.bytes_)
+        self.measurements = np.array(self.measurements).astype(np.bytes_)
         if dreamer:
-            self.alternative_trajectories = np.array(self.alternative_trajectories).astype(np.string_)
+            self.alternative_trajectories = np.array(self.alternative_trajectories).astype(np.bytes_)
 
         self.sample_start = np.array(self.sample_start)
         # if rank == 0:

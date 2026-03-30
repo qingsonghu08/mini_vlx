@@ -1,25 +1,28 @@
 #!/bin/bash
 # SimLingo Auto Evaluation Runner Script (Local Version without LSF)
 # Usage: see auto_eval.md for details
+# ## bsub -Is -q batch_a100 -n 8 -M 8000 -gpu "num=1:mode=exclusive_process" /bin/bash
 
 set -e  # exit when error
 
 # parameters you need to change!
-REPO_PATH="/data/workspace/hin4sgh/simlingo_vlx"
-CARLA_ROOT="/data/workspace/hin4sgh/carla"
-USERNAME="cruser1"
-OUT_ROOT="debug1"
+REPO_PATH="/home/uhq4sgh/code/mini_vlx"
+CARLA_ROOT="/fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/archive/special/tfx-901/carla"
+USERNAME="uhq4sgh"
+OUT_ROOT="uhq4sgh/eval_out/simlingo_eval_class_wo_cot"
 
 # parameters you may want to change
-MODEL_CHECKPOINT="models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
+# MODEL_CHECKPOINT="models/simlingo/checkpoints/epoch=013.ckpt/pytorch_model.pt"
 # MODEL_CHECKPOINT="outputs/2025_08_22_22_24_59_simlingo_seed1/checkpoints/epoch=013.ckpt/pytorch_model.pt"
+MODEL_CHECKPOINT="/home/uhq4sgh/code/mini_vlx/outputs/2026_03_05_08_50_44_simlingo_seed3_class_20260305_0850/checkpoints/a.ckpt/last.pt"
+
 SEEDS=(3)
 # SEEDS=(1 2 3)
 TRIES=3
 AGENT_FILE="team_code/agent_simlingo.py"
 MAX_PARALLEL_JOBS=1  # Reduced default for local execution
 ONLY_TEST_FAILED=True
-GPU_IDS="1"  # Comma-separated list of GPU IDs to use (e.g., "0,1,2"). Empty means auto-detect all available GPUs.
+GPU_IDS="0"  # Comma-separated list of GPU IDs to use (e.g., "0,1,2"). Empty means auto-detect all available GPUs.
 
 # default parameters
 AGENT="simlingo"
@@ -272,19 +275,22 @@ cd "$REPO_PATH"
 echo "Switch to working directory: $(pwd)"
 
 # activate conda environment (if exists)
-if command -v conda &> /dev/null; then
-    echo "Activate conda environment..."
-    # Source conda initialization
-    if [[ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]]; then
-        source "$HOME/miniconda3/etc/profile.d/conda.sh"
-    elif [[ -f "$HOME/anaconda3/etc/profile.d/conda.sh" ]]; then
-        source "$HOME/anaconda3/etc/profile.d/conda.sh"
-    fi
+# if command -v conda &> /dev/null; then
+#     echo "Activate conda environment..."
+#     # Source conda initialization
+#     if [[ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]]; then
+#         source "$HOME/miniconda3/etc/profile.d/conda.sh"
+#     elif [[ -f "$HOME/anaconda3/etc/profile.d/conda.sh" ]]; then
+#         source "$HOME/anaconda3/etc/profile.d/conda.sh"
+#     fi
     
-    conda activate simlingo || echo "Warning: Failed to activate simlingo environment, using current environment"
-else
-    echo "Warning: conda not found, using current Python environment"
-fi
+#     conda activate simlingo || echo "Warning: Failed to activate simlingo environment, using current environment"
+# else
+#     echo "Warning: conda not found, using current Python environment"
+# fi
+
+module load conda
+conda activate /fs/scratch/rb-bd-dlp-rng-dl01-cr-tfx/special/tfx-901/rai-ap/share_code/simlingo_env
 
 # Check Python and required packages
 echo ""
